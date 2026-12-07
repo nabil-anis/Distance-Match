@@ -1,0 +1,6 @@
+{
+  "name": "MetricBench — ML Distance & KNN Analyzer",
+  "description": "Interactive machine learning workbench to compare Euclidean, Manhattan, Minkowski, Chebyshev, Cosine, and Canberra distances across k = 3, 5, and 7 on your own datasets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
