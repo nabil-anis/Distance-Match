@@ -11,6 +11,7 @@ import {
 import { ScalerParams, computeDistance, transformVector } from '../utils/mlEngine';
 import { getClassStyle } from '../utils/classStyles';
 import { PCAResult } from '../utils/pca';
+import { useAccent } from '../theme/accent';
 
 interface ThreeDataPlotProps {
   dataset: Dataset;
@@ -73,6 +74,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
   classLabels,
   showContour,
 }) => {
+  const accent = useAccent();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglUnsupported, setWebglUnsupported] = useState(false);
 
@@ -531,7 +533,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
 
       if (shellRadii && activeMetric !== 'correlation' && activeMetric !== 'hamming') {
         const shellMat = new THREE.MeshStandardMaterial({
-          color: 0xc6613f,
+          color: new THREE.Color(accent.base),
           transparent: true,
           opacity: 0.11,
           roughness: 0.16,
@@ -540,7 +542,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
           depthWrite: false,
         });
         const edgeMat = new THREE.LineBasicMaterial({
-          color: 0xc6613f,
+          color: new THREE.Color(accent.base),
           transparent: true,
           opacity: 0.72,
         });
@@ -598,6 +600,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
     bounds,
     safeQuery,
     queryAnalysis,
+    accent,
     shellRadii,
     activeMetric,
   ]);
@@ -668,7 +671,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
                     step={step}
                     value={val}
                     onChange={(e) => updateAxisQuery(dimIdx, Number(e.target.value))}
-                    className="w-full accent-[#C6613F]"
+                    className="w-full accent-accent"
                   />
                 </div>
               );

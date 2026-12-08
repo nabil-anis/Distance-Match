@@ -28,6 +28,7 @@ import {
 import { METRIC_DEFINITIONS } from '../data/metricGuide';
 import { getClassStyle } from '../utils/classStyles';
 import { computePCA3D } from '../utils/pca';
+import { hexToRgba, useAccent } from '../theme/accent';
 
 const ThreeDataPlot = lazy(() =>
   import('./ThreeDataPlot').then((m) => ({ default: m.ThreeDataPlot }))
@@ -58,6 +59,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
   onAddPoint,
   onDeletePoint,
 }) => {
+  const accent = useAccent();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -346,7 +348,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
         const deltaAngle = Math.acos(cosTheta);
         const rayLen = Math.hypot(xMax - xMin, yMax - yMin) * 1.5;
 
-        ctx.strokeStyle = 'rgba(198, 97, 63, 0.55)';
+        ctx.strokeStyle = hexToRgba(accent.base, 0.55);
         ctx.setLineDash([5, 4]);
         ctx.lineWidth = 1.5;
         for (const sign of [-1, 1]) {
@@ -396,9 +398,9 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             ctx.lineTo(contourPts[i].px, contourPts[i].py);
           }
           ctx.closePath();
-          ctx.fillStyle = 'rgba(198, 97, 63, 0.06)';
+          ctx.fillStyle = hexToRgba(accent.base, 0.06);
           ctx.fill();
-          ctx.strokeStyle = 'rgba(198, 97, 63, 0.65)';
+          ctx.strokeStyle = hexToRgba(accent.base, 0.65);
           ctx.lineWidth = 1.5;
           ctx.setLineDash([6, 4]);
           ctx.stroke();
@@ -471,6 +473,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
     queryAnalysis,
     showBoundary,
     showContour,
+    accent,
     safeXDim,
     safeYDim,
     xMin,
@@ -595,7 +598,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 onChange={(e) => setActiveAddLabel(e.target.value)}
                 list="canvas-class-labels"
                 placeholder="Class A"
-                className="w-28 sm:w-32 text-xs font-medium bg-white/85 border border-line rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                className="w-28 sm:w-32 text-xs font-medium bg-white/85 border border-line rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accent"
               />
               <datalist id="canvas-class-labels">
                 {classLabels.map((lbl) => (
@@ -625,7 +628,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setViewMode('3d')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 viewMode === '3d'
-                  ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                  ? 'bg-white/85 text-accent shadow-xs'
                   : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
@@ -652,7 +655,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 onClick={() => setProjectionMode('pca')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                   projectionMode === 'pca'
-                    ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                    ? 'bg-white/85 text-accent shadow-xs'
                     : 'text-slate-600 hover:text-[#141413]'
                 }`}
               >
@@ -710,7 +713,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setShowBoundary((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
                 showBoundary
-                  ? 'bg-[#C6613F]/12 border-[#C6613F]/35 text-[#C6613F]'
+                  ? 'bg-accent/12 border-accent/35 text-accent'
                   : 'bg-white/70 border-line text-slate-600 hover:text-[#141413]'
               }`}
             >
@@ -724,7 +727,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             onClick={() => setShowContour((v) => !v)}
             className={`px-2.5 py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
               showContour
-                ? 'bg-[#C6613F]/12 border-[#C6613F]/35 text-[#C6613F]'
+                ? 'bg-accent/12 border-accent/35 text-accent'
                 : 'bg-white/70 border-line text-slate-600 hover:text-[#141413]'
             }`}
           >

@@ -47,7 +47,7 @@ export const FiberDataFlow: React.FC<FiberDataFlowProps> = ({
           <div className="text-[11px] text-slate-500">Result</div>
           <div
             className={`text-xs font-semibold truncate ${
-              isReady ? 'text-[#A54D2C]' : 'text-slate-600'
+              isReady ? 'text-accent-deep' : 'text-slate-600'
             }`}
           >
             {outputLabel}

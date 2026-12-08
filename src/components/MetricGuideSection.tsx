@@ -6,6 +6,7 @@ import {
   DistanceMetricId,
 } from '../types/ml';
 import { METRIC_DEFINITIONS, METRIC_ORDER } from '../data/metricGuide';
+import { useAccent } from '../theme/accent';
 
 interface MetricGuideSectionProps {
   activeMetric: DistanceMetricId;
@@ -64,7 +65,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
         <button
           type="button"
           onClick={onOpenCustomBuilder}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 shadow-sm"
         >
           <Plus className="w-4 h-4" />
           Custom Distance
@@ -99,7 +100,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     key={id}
                     onClick={() => onSelectMetric(id)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#C6613F]/10' : 'hover:bg-paper'
+                      isSelected ? 'bg-accent/10' : 'hover:bg-paper'
                     }`}
                   >
                     <td className="px-4 py-2.5 font-medium text-[#141413] whitespace-nowrap">
@@ -160,13 +161,13 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                 <article
                   key={cm.id}
                   className={`liquid-glass rounded-[24px] p-5 flex flex-col justify-between gap-4 border ${
-                    isSelected ? 'border-[#C6613F]/60 ring-1 ring-[#C6613F]/40' : 'border-line'
+                    isSelected ? 'border-accent/60 ring-1 ring-accent/40' : 'border-line'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-xs font-mono text-[#C6613F]">Custom Formula</div>
+                        <div className="text-xs font-mono text-accent">Custom Formula</div>
                         <h3 className="text-base font-display font-medium text-[#141413] mt-0.5">
                           {cm.name}
                         </h3>
@@ -191,7 +192,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     onClick={() => onSelectMetric(cm.id)}
                     className={`w-full px-3 py-2 text-xs font-medium rounded-xl transition-colors ${
                       isSelected
-                        ? 'bg-[#C6613F] text-white'
+                        ? 'bg-accent text-white'
                         : 'bg-white/60 text-slate-700 hover:bg-white/90'
                     }`}
                   >
@@ -214,7 +215,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
               <article
                 key={id}
                 className={`liquid-glass rounded-[24px] p-5 flex flex-col justify-between gap-4 border transition-colors ${
-                  isSelected ? 'border-[#C6613F]/60 ring-1 ring-[#C6613F]/40' : 'border-line'
+                  isSelected ? 'border-accent/60 ring-1 ring-accent/40' : 'border-line'
                 }`}
               >
                 <div className="space-y-3.5">
@@ -265,7 +266,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     onClick={() => onSelectMetric(id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'bg-[#C6613F] text-white'
+                        ? 'bg-accent text-white'
                         : 'bg-white/60 text-slate-700 hover:bg-white/90'
                     }`}
                   >
@@ -294,7 +295,8 @@ const UnitBallDiagram: React.FC<{ metric: BuiltInMetricId; active: boolean }> = 
   metric,
   active,
 }) => {
-  const stroke = active ? '#C6613F' : '#3D3D3A';
+  const accent = useAccent();
+  const stroke = active ? accent.base : '#3D3D3A';
   const fill = active ? 'rgba(92, 122, 58, 0.14)' : 'rgba(51, 65, 85, 0.08)';
 
   return (

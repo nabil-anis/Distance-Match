@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, PlusCircle } from 'lucide-react';
 import { Dataset } from '../types/ml';
 import { DistanceConceptId } from './ThreeDistanceConcept';
 import { FiberDataFlow } from './FiberDataFlow';
+import { useAccent } from '../theme/accent';
 
 const ThreeDistanceConcept = React.lazy(() =>
   import('./ThreeDistanceConcept').then((m) => ({ default: m.ThreeDistanceConcept }))
@@ -70,6 +71,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
 }) => {
   const [concept, setConcept] = useState<ConceptId>('euclidean');
   const activeConcept = CONCEPTS[concept];
+  const accent = useAccent();
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -95,7 +97,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               <button
                 type="button"
                 onClick={onGoToAnalysis}
-                className="px-3.5 py-1.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shadow-xs"
+                className="px-3.5 py-1.5 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover transition-colors whitespace-nowrap shadow-xs"
               >
                 See Results
               </button>
@@ -123,7 +125,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               <button
                 type="button"
                 onClick={onGoToAddData}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#C6613F] text-white rounded-full hover:bg-[#B5552F] transition-colors whitespace-nowrap shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-accent text-white rounded-full hover:bg-accent-hover transition-colors whitespace-nowrap shadow-sm"
               >
                 <PlusCircle className="w-4 h-4" />
                 Add Dataset
@@ -155,7 +157,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-slate-500">3D Neighborhood Shape</span>
-              <span className="text-xs font-mono text-[#C6613F]">{activeConcept.shapeName}</span>
+              <span className="text-xs font-mono text-accent">{activeConcept.shapeName}</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1 p-1 liquid-glass-inset rounded-2xl">
@@ -183,7 +185,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               </div>
             }
           >
-            <ThreeDistanceConcept concept={concept} paused={isModalOpen} />
+            <ThreeDistanceConcept key={accent.id} concept={concept} paused={isModalOpen} />
           </React.Suspense>
 
           <div className="space-y-2">

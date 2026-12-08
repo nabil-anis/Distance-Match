@@ -87,7 +87,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
       <div className="liquid-glass rounded-[24px] p-5 sm:p-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-5 border-b border-line">
           <div className="lg:col-span-7 space-y-1.5">
-            <div className="text-xs font-medium text-[#C6613F]">
+            <div className="text-xs font-medium text-accent">
               Recommended
             </div>
             <h3 className="text-xl sm:text-2xl font-display font-medium text-[#141413]">
@@ -106,7 +106,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
             </div>
             <div>
               <div className="text-xs text-slate-500">Best k</div>
-              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#C6613F] mt-0.5">
+              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-accent mt-0.5">
                 k = {reasoning.bestK}
               </div>
             </div>
@@ -187,7 +187,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
               onChange={(e) =>
                 onSelectModel(e.target.value as DistanceMetricId, selectedEval.k)
               }
-              className="px-3 py-1.5 text-xs font-medium bg-white/80 border border-line rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C6613F] shadow-xs"
+              className="px-3 py-1.5 text-xs font-medium bg-white/80 border border-line rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-accent shadow-xs"
             >
               {uniqueMetrics.map(([id, name]) => (
                 <option key={id} value={id}>
@@ -204,7 +204,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                   onClick={() => onSelectModel(selectedEval.metric, k)}
                   className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     selectedEval.k === k
-                      ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                      ? 'bg-white/85 text-accent shadow-xs'
                       : 'text-slate-600 hover:text-[#141413]'
                   }`}
                 >
@@ -368,7 +368,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
       {/* Reasoning Notes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="liquid-glass rounded-[24px] p-6 space-y-2.5">
-          <div className="text-xs font-medium text-[#C6613F]">Winner</div>
+          <div className="text-xs font-medium text-accent">Winner</div>
           <h3 className="text-base font-display font-medium text-[#141413]">
             Why {reasoning.winner.metricName} wins here
           </h3>

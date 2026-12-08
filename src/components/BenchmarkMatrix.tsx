@@ -101,9 +101,9 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                             <button
                               type="button"
                               onClick={() => onSelectModel(metricId, k)}
-                              className={`w-full px-2.5 sm:px-3 py-2 rounded-xl text-right transition-colors font-mono tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6613F] ${
+                              className={`w-full px-2.5 sm:px-3 py-2 rounded-xl text-right transition-colors font-mono tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                                 isActive
-                                  ? 'bg-[#C6613F] text-white shadow-sm'
+                                  ? 'bg-accent text-white shadow-sm'
                                   : isWinner
                                   ? 'bg-[#5C7A3A]/12 text-[#5C7A3A] border border-[#5C7A3A]/25 hover:bg-[#5C7A3A]/20'
                                   : 'hover:bg-white/55 text-[#141413]'
@@ -148,7 +148,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                     <td
                       key={k}
                       className={`px-3 sm:px-4 py-2.5 text-right font-semibold ${
-                        reasoning.bestK === k ? 'text-[#C6613F]' : 'text-slate-700'
+                        reasoning.bestK === k ? 'text-accent' : 'text-slate-700'
                       }`}
                     >
                       {reasoning.kAverages[k].toFixed(1)}%
@@ -178,7 +178,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                 return (
                   <div key={k} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                      <span className={isBestK ? 'font-semibold text-[#C6613F]' : 'text-slate-700'}>
+                      <span className={isBestK ? 'font-semibold text-accent' : 'text-slate-700'}>
                         k = {k} {isBestK ? '· Best' : ''}
                       </span>
                       <span className="text-slate-600">
@@ -188,7 +188,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                     <div className="h-2.5 bg-slate-300/60 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-200 ${
-                          isBestK ? 'bg-[#C6613F]' : 'bg-slate-400'
+                          isBestK ? 'bg-accent' : 'bg-slate-400'
                         }`}
                         style={{ width: `${Math.max(4, bestAtK)}%` }}
                       />

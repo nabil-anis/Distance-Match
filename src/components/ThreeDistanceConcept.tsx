@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { getAccent } from '../theme/accent';
 
 export type DistanceConceptId = 'euclidean' | 'manhattan' | 'chebyshev' | 'gaussian';
 
@@ -98,6 +99,13 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
 
+    const accentTheme = getAccent();
+    const accentHex = {
+      base: new THREE.Color(accentTheme.base),
+      deep: new THREE.Color(accentTheme.deep),
+      soft: new THREE.Color(accentTheme.soft),
+    };
+
     const scene = new THREE.Scene();
 
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -124,7 +132,7 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     keyLight.position.set(4, 6, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf0c9b5, 0.55);
+    const rimLight = new THREE.DirectionalLight(accentHex.soft, 0.55);
     rimLight.position.set(-4, 2, -3);
     scene.add(rimLight);
 
@@ -172,7 +180,7 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     // Clean FrontSide translucent shell (zero DoubleSide sorting glitches)
     const shellMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xc6613f,
+        color: accentHex.base,
         transparent: true,
         opacity: 0.12,
         roughness: 0.16,
@@ -184,7 +192,7 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
 
     const edgeLineMat = track(
       new THREE.LineBasicMaterial({
-        color: 0xc6613f,
+        color: accentHex.base,
         transparent: true,
         opacity: 0.84,
       })
@@ -192,13 +200,13 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
 
     const ringLineMat = track(
       new THREE.LineBasicMaterial({
-        color: 0xc6613f,
+        color: accentHex.base,
         transparent: true,
         opacity: 0.72,
       })
     );
 
-    const pathMat = track(new THREE.LineBasicMaterial({ color: 0xa54d2c }));
+    const pathMat = track(new THREE.LineBasicMaterial({ color: accentHex.deep }));
 
     // 1. Euclidean L2 (Sphere + crisp LineLoop meridians)
     const euclideanGroup = new THREE.Group();
@@ -266,7 +274,7 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     const gaussianGroup = new THREE.Group();
     const gInnerMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xc6613f,
+        color: accentHex.base,
         transparent: true,
         opacity: 0.22,
         roughness: 0.16,
@@ -276,7 +284,7 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     );
     const gOuterMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xe08a6c,
+        color: accentHex.soft,
         transparent: true,
         opacity: 0.08,
         roughness: 0.2,
@@ -330,13 +338,13 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
     const ptSphereGeo = track(new THREE.SphereGeometry(0.048, 16, 12));
     const ptOctaGeo = track(new THREE.OctahedronGeometry(0.06, 0));
     const classAMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xc6613f, roughness: 0.25, metalness: 0.1 })
+      new THREE.MeshStandardMaterial({ color: accentHex.base, roughness: 0.25, metalness: 0.1 })
     );
     const classBMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x4a6e9b, roughness: 0.25, metalness: 0.1 })
+      new THREE.MeshStandardMaterial({ color: 0xa8801f, roughness: 0.25, metalness: 0.1 })
     );
     const fiberConnectorMat = track(
-      new THREE.LineBasicMaterial({ color: 0xd97757, transparent: true, opacity: 0.72 })
+      new THREE.LineBasicMaterial({ color: accentHex.soft, transparent: true, opacity: 0.72 })
     );
 
     SAMPLE_POINTS.forEach((pt) => {
@@ -508,11 +516,11 @@ export const ThreeDistanceConcept: React.FC<ThreeDistanceConceptProps> = ({
         <span className="font-mono">Drag to rotate · Scroll to zoom</span>
         <span className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#C6613F]" />
+            <span className="w-2 h-2 rounded-full bg-accent" />
             Class A
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rotate-45 bg-[#4A6E9B]" />
+            <span className="w-2 h-2 rotate-45 bg-[#A8801F]" />
             Class B
           </span>
         </span>

@@ -82,7 +82,7 @@ export const BackstoryModal: React.FC<BackstoryModalProps> = ({
               onClose();
               onGetStarted();
             }}
-            className="px-4 py-2 text-xs font-medium text-white bg-[#C6613F] hover:bg-[#B5552F] rounded-full transition-colors shadow-xs"
+            className="px-4 py-2 text-xs font-medium text-white bg-accent hover:bg-accent-hover rounded-full transition-colors shadow-xs"
           >
             Add Dataset
           </button>

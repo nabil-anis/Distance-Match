@@ -197,7 +197,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
             <button
               type="button"
               onClick={onGoToAnalysis}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 shadow-sm"
             >
               See Results
               <ArrowRight className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
               <button
                 type="button"
                 onClick={onGoToPlot}
-                className="text-xs font-medium text-[#C6613F] hover:text-[#B5552F] whitespace-nowrap"
+                className="text-xs font-medium text-accent hover:text-accent-hover whitespace-nowrap"
               >
                 Open Plot
               </button>
@@ -258,7 +258,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                   key={ds.id}
                   className={`inline-flex items-center rounded-xl border text-xs ${
                     isSelected
-                      ? 'bg-[#C6613F] border-[#C6613F] text-white shadow-sm'
+                      ? 'bg-accent border-accent text-white shadow-sm'
                       : 'bg-white/60 border-line text-slate-700'
                   }`}
                 >
@@ -310,7 +310,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                 value={newDatasetName}
                 onChange={(e) => setNewDatasetName(e.target.value)}
                 placeholder="e.g. Sensor Readings"
-                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
             <div>
@@ -322,7 +322,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                 value={newFeatureList}
                 onChange={(e) => setNewFeatureList(e.target.value)}
                 placeholder="Feature 1, Feature 2, Feature 3"
-                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
             <button
@@ -364,7 +364,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                         setNewFeatures(copy);
                       }}
                       placeholder="0.00"
-                      className="w-full px-3 py-1.5 text-xs font-mono tabular-nums bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                      className="w-full px-3 py-1.5 text-xs font-mono tabular-nums bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
                     />
                   </div>
                 ))}
@@ -379,7 +379,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                       onChange={(e) => setNewLabel(e.target.value)}
                       list="existing-class-labels"
                       placeholder="e.g. Class A"
-                      className="flex-1 px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                      className="flex-1 px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
                     />
                     <datalist id="existing-class-labels">
                       {classLabels.map((lbl) => (
@@ -388,7 +388,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                     </datalist>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Row
@@ -411,19 +411,19 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
               value={csvTitle}
               onChange={(e) => setCsvTitle(e.target.value)}
               placeholder="Dataset Name"
-              className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+              className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <textarea
               rows={6}
               value={csvText}
               onChange={(e) => setCsvText(e.target.value)}
               placeholder={`feature_1,feature_2,label\n12.4,3.1,ClassA\n18.9,7.5,ClassB`}
-              className="w-full px-3 py-2 text-xs font-mono bg-white/70 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+              className="w-full px-3 py-2 text-xs font-mono bg-white/70 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <button
               type="button"
               onClick={handleParseCSV}
-              className="w-full px-4 py-2 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors"
+              className="w-full px-4 py-2 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover transition-colors"
             >
               Load CSV
             </button>

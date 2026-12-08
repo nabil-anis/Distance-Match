@@ -132,7 +132,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. My Gaussian Theorem"
-              className="w-full px-3 py-2 text-sm bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+              className="w-full px-3 py-2 text-sm bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -145,7 +145,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={formula}
               onChange={(e) => setFormula(e.target.value)}
               placeholder="sum(adx^2)^0.5"
-              className="w-full px-3 py-2 text-sm font-mono bg-white/80 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+              className="w-full px-3 py-2 text-sm font-mono bg-white/80 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
 
             {/* Variable Chips */}
@@ -155,7 +155,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
                   key={tok.label}
                   type="button"
                   onClick={() => setFormula((f) => (f ? `${f} ${tok.insert}` : tok.insert))}
-                  className="px-2 py-1 text-[11px] font-mono bg-[#C6613F]/10 text-[#C6613F] hover:bg-[#C6613F]/20 rounded-lg border border-[#C6613F]/20"
+                  className="px-2 py-1 text-[11px] font-mono bg-accent/10 text-accent hover:bg-accent/20 rounded-lg border border-accent/20"
                 >
                   {tok.label}
                 </button>
@@ -190,7 +190,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="When does this formula work best?"
-              className="w-full px-3 py-2 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+              className="w-full px-3 py-2 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -205,7 +205,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
             <button
               type="submit"
               disabled={!validation.valid}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] disabled:opacity-40 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover disabled:opacity-40 transition-colors shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               Save Distance

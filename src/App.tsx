@@ -1,12 +1,20 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
   Compass,
   Database,
   Home,
+  Info,
+  Palette,
   Plus,
+  Ruler,
+  Scaling,
+  Search,
   SlidersHorizontal,
+  Sparkles,
+  Table2,
+  Users,
 } from 'lucide-react';
 import {
   CustomMetricDefinition,
@@ -23,7 +31,7 @@ import {
   saveCustomMetrics,
   saveDatasetsToStorage,
 } from './data/presets';
-import { METRIC_DEFINITIONS } from './data/metricGuide';
+import { METRIC_DEFINITIONS, METRIC_ORDER } from './data/metricGuide';
 import {
   K_VALUES,
   evaluateFullGrid,
@@ -41,6 +49,15 @@ import { HeroHomePage } from './components/HeroHomePage';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { BackstoryModal } from './components/BackstoryModal';
 import { FiberDataFlow } from './components/FiberDataFlow';
+import {
+  CommandItem,
+  CommandPalette,
+  useCommandPaletteShortcut,
+} from './components/CommandPalette';
+import { ACCENTS, ACCENT_ORDER, setAccent, useAccent } from './theme/accent';
+
+const IS_MAC =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
 type PageId = 'home' | 'workspace' | 'analysis' | 'guide' | 'add-data';
 
@@ -61,6 +78,12 @@ export default function App() {
   const [isTransferring, setIsTransferring] = useState(false);
 
   const [activePage, setActivePage] = useState<PageId>('home');
+
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const openPalette = useCallback(() => setIsPaletteOpen(true), []);
+  const togglePalette = useCallback(() => setIsPaletteOpen((v) => !v), []);
+  useCommandPaletteShortcut(openPalette, togglePalette);
+  const accent = useAccent();
 
   const triggerTransfer = () => {
     setIsTransferring(true);
@@ -263,6 +286,139 @@ export default function App() {
     { id: 'add-data', label: 'Data', icon: <Database className="w-4 h-4" /> },
   ];
 
+  const pageIcons: Record<PageId, React.ReactNode> = {
+    home: <Home className="w-4 h-4" />,
+    workspace: <Compass className="w-4 h-4" />,
+    analysis: <BarChart3 className="w-4 h-4" />,
+    'add-data': <Database className="w-4 h-4" />,
+    guide: <BookOpen className="w-4 h-4" />,
+  };
+
+  const commands: CommandItem[] = [
+    ...(
+      [
+        ['home', 'Home', 'start landing'],
+        ['workspace', 'Plot', 'distance plot chart 2d 3d neighbors visualize'],
+        ['analysis', 'Results', 'diagnostics comparison table confusion matrix accuracy'],
+        ['add-data', 'Data', 'dataset csv upload import rows'],
+        ['guide', 'Distance Guide', 'help learn metrics formulas'],
+      ] as Array<[PageId, string, string]>
+    ).map(([id, label, keywords]) => ({
+      id: `go-${id}`,
+      group: 'Go to',
+      label,
+      keywords,
+      icon: pageIcons[id],
+      selected: activePage === id,
+      onRun: () => navigateTo(id),
+    })),
+    ...(reasoning
+      ? [
+          {
+            id: 'use-best',
+            group: 'Actions',
+            label: `Use best: ${reasoning.winner.metricName}, k = ${reasoning.winner.k}`,
+            keywords: 'winner recommended top optimal',
+            hint: `${reasoning.winner.accuracy.toFixed(1)}%`,
+            icon: <Sparkles className="w-4 h-4" />,
+            onRun: () => {
+              handleAutoSelectBest();
+              navigateTo('workspace');
+            },
+          },
+        ]
+      : []),
+    {
+      id: 'new-custom',
+      group: 'Actions',
+      label: 'New custom distance formula',
+      keywords: 'create formula theorem metric builder',
+      icon: <Plus className="w-4 h-4" />,
+      onRun: () => setIsCustomModalOpen(true),
+    },
+    {
+      id: 'import-csv',
+      group: 'Actions',
+      label: 'Upload or paste a CSV',
+      keywords: 'import file add dataset new',
+      icon: <Table2 className="w-4 h-4" />,
+      onRun: () => navigateTo('add-data'),
+    },
+    {
+      id: 'about',
+      group: 'Actions',
+      label: 'Why Distance Match was built',
+      keywords: 'about backstory story',
+      icon: <Info className="w-4 h-4" />,
+      onRun: () => setIsBackstoryOpen(true),
+    },
+    ...datasets.map((ds) => ({
+      id: `ds-${ds.id}`,
+      group: 'Datasets',
+      label: ds.name,
+      keywords: `dataset switch open ${ds.featureNames.join(' ')}`,
+      hint: `${ds.points.length} rows`,
+      icon: <Database className="w-4 h-4" />,
+      selected: ds.id === activeDataset?.id,
+      onRun: () => handleSelectDataset(ds.id),
+    })),
+    ...[...METRIC_ORDER, ...customMetrics.map((c) => c.id)].map((id) => {
+      const def = id in METRIC_DEFINITIONS ? METRIC_DEFINITIONS[id as keyof typeof METRIC_DEFINITIONS] : null;
+      return {
+        id: `metric-${id}`,
+        group: 'Distance',
+        label: getMetricDisplayName(id, customMetrics, minkowskiP),
+        keywords: def ? `${def.name} ${def.normLabel} ${def.category}` : 'custom formula',
+        hint: def?.normLabel.split(' ')[0],
+        icon: <Ruler className="w-4 h-4" />,
+        selected: selectedMetric === id,
+        onRun: () => {
+          setSelectedMetric(id);
+          triggerTransfer();
+          if (activePage !== 'analysis') navigateTo('workspace');
+        },
+      };
+    }),
+    ...K_VALUES.map((k) => ({
+      id: `k-${k}`,
+      group: 'Neighbors',
+      label: `k = ${k}`,
+      keywords: `neighbors neighbours k${k} ${k}`,
+      icon: <Users className="w-4 h-4" />,
+      selected: selectedK === k,
+      onRun: () => {
+        setSelectedK(k);
+        triggerTransfer();
+      },
+    })),
+    ...(
+      [
+        ['raw', 'No scaling (raw values)'],
+        ['zscore', 'Z-score scaling'],
+        ['minmax', 'Min-max scaling'],
+      ] as Array<[ScalingMode, string]>
+    ).map(([id, label]) => ({
+      id: `scale-${id}`,
+      group: 'Feature scaling',
+      label,
+      keywords: 'scaling normalize standardize feature',
+      icon: <Scaling className="w-4 h-4" />,
+      selected: scalingMode === id,
+      onRun: () => setScalingMode(id),
+    })),
+    ...ACCENT_ORDER.map((id) => ({
+      id: `accent-${id}`,
+      group: 'Appearance',
+      label: `Accent colour: ${ACCENTS[id].name}`,
+      keywords: 'theme color colour appearance accent',
+      icon: (
+        <span className="w-3 h-3 rounded-full" style={{ backgroundColor: ACCENTS[id].base }} />
+      ),
+      selected: accent.id === id,
+      onRun: () => setAccent(id),
+    })),
+  ];
+
   return (
     <div className="min-h-screen text-[#141413] flex flex-col">
       <header className="sticky top-0 z-30 bg-[#faf9f5]/90 backdrop-blur border-b border-line">
@@ -273,7 +429,7 @@ export default function App() {
             title="Read why Distance Match was created"
             className="inline-flex items-center gap-2 text-lg font-display font-medium tracking-tight text-[#141413] hover:opacity-70 transition-opacity whitespace-nowrap"
           >
-            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#C6613F]" />
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-accent" />
             Distance Match
           </button>
 
@@ -300,6 +456,19 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Search and commands"
+              aria-keyshortcuts={IS_MAC ? 'Meta+K' : 'Control+K'}
+              className="inline-flex items-center gap-2 h-8 pl-2.5 pr-1.5 text-sm text-slate-500 bg-white border border-line rounded-lg hover:border-slate-300 hover:text-[#141413] transition-colors"
+            >
+              <Search className="w-4 h-4" />
+              <span className="hidden lg:inline pr-6">Search…</span>
+              <kbd className="hidden sm:inline-flex items-center h-5 px-1.5 text-[11px] font-sans text-slate-500 bg-paper border border-line rounded">
+                {IS_MAC ? '⌘K' : 'Ctrl K'}
+              </kbd>
+            </button>
             <PWAInstallButton />
           </div>
         </div>
@@ -381,7 +550,7 @@ export default function App() {
                             setSelectedMetric(e.target.value as DistanceMetricId);
                             triggerTransfer();
                           }}
-                          className="flex-1 min-w-0 px-3 py-2 text-sm font-medium liquid-glass-inset rounded-xl text-[#141413] focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
+                          className="flex-1 min-w-0 px-3 py-2 text-sm font-medium liquid-glass-inset rounded-xl text-[#141413] focus:outline-none focus:ring-2 focus:ring-accent"
                         >
                           <optgroup label="Core Geometric">
                             <option value="euclidean">Euclidean (Straight-Line L₂)</option>
@@ -435,7 +604,7 @@ export default function App() {
                             }}
                             className={`py-1.5 text-xs sm:text-sm font-mono font-semibold rounded-lg transition-all whitespace-nowrap ${
                               selectedK === k
-                                ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                                ? 'bg-white/85 text-accent shadow-xs'
                                 : 'text-slate-600 hover:text-[#141413]'
                             }`}
                           >
@@ -476,7 +645,7 @@ export default function App() {
                             step="0.5"
                             value={minkowskiP}
                             onChange={(e) => setMinkowskiP(Number(e.target.value))}
-                            className="w-28 accent-[#C6613F]"
+                            className="w-28 accent-accent"
                           />
                         </div>
                       )}
@@ -493,7 +662,7 @@ export default function App() {
                             step="0.25"
                             value={gaussianMultiplier}
                             onChange={(e) => setGaussianMultiplier(Number(e.target.value))}
-                            className="w-28 accent-[#C6613F]"
+                            className="w-28 accent-accent"
                           />
                         </div>
                       )}
@@ -514,7 +683,7 @@ export default function App() {
                               onClick={() => handleSelectDataset(ds.id)}
                               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${
                                 ds.id === activeDataset.id
-                                  ? 'bg-[#C6613F] text-white'
+                                  ? 'bg-accent text-white'
                                   : 'liquid-glass-inset text-slate-700 hover:bg-white/60'
                               }`}
                             >
@@ -559,7 +728,7 @@ export default function App() {
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   <div className="liquid-glass rounded-2xl p-4">
                     <div className="text-xs text-slate-500">Accuracy</div>
-                    <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#C6613F] mt-1">
+                    <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-accent mt-1">
                       {activeEval ? `${activeEval.accuracy.toFixed(1)}%` : '--'}
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5 truncate">
@@ -754,6 +923,24 @@ export default function App() {
       <footer className="border-t border-line mt-6 pb-24 md:pb-0">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>Distance Match · runs entirely in your browser, works offline</span>
+          <div className="flex items-center gap-2" role="radiogroup" aria-label="Accent colour">
+            <Palette className="w-3.5 h-3.5" aria-hidden="true" />
+            {ACCENT_ORDER.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={accent.id === id}
+                aria-label={ACCENTS[id].name}
+                title={ACCENTS[id].name}
+                onClick={() => setAccent(id)}
+                className={`w-4 h-4 rounded-full transition-shadow ${
+                  accent.id === id ? 'ring-2 ring-offset-2 ring-offset-[#faf9f5] ring-slate-400' : ''
+                }`}
+                style={{ backgroundColor: ACCENTS[id].base }}
+              />
+            ))}
+          </div>
           <a
             href="https://www.linkedin.com/in/nabil-anis/"
             target="_blank"
@@ -799,7 +986,7 @@ export default function App() {
           aria-label="Distance Guide"
           className={`w-10 h-10 rounded-full liquid-glass-dock flex items-center justify-center transition-all shrink-0 ${
             activePage === 'guide'
-              ? 'bg-[#f0eee6] text-[#C6613F]'
+              ? 'bg-[#f0eee6] text-accent'
               : 'text-slate-700 hover:text-[#141413]'
           }`}
         >
@@ -811,6 +998,12 @@ export default function App() {
         isOpen={isBackstoryOpen}
         onClose={() => setIsBackstoryOpen(false)}
         onGetStarted={() => navigateTo('add-data')}
+      />
+
+      <CommandPalette
+        isOpen={isPaletteOpen}
+        onClose={() => setIsPaletteOpen(false)}
+        commands={commands}
       />
 
       <CustomMetricBuilderModal
@@ -835,7 +1028,7 @@ const EmptyDataPrompt: React.FC<{
       <button
         type="button"
         onClick={onAction}
-        className="px-5 py-2.5 text-xs font-medium bg-[#C6613F] text-white rounded-full hover:bg-[#B5552F] transition-colors shadow-xs"
+        className="px-5 py-2.5 text-xs font-medium bg-accent text-white rounded-full hover:bg-accent-hover transition-colors shadow-xs"
       >
         {actionLabel}
       </button>
