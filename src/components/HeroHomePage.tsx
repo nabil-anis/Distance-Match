@@ -78,7 +78,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
         <div className="liquid-glass rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs sm:text-sm text-slate-600">
             Active dataset:{' '}
-            <strong className="text-[#111318]">{activeDataset.name}</strong>{' '}
+            <strong className="text-[#141413]">{activeDataset.name}</strong>{' '}
             <span className="font-mono text-xs text-slate-500">
               ({activeDataset.points.length} rows · {activeDataset.featureNames.length} features)
             </span>
@@ -87,7 +87,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
             <button
               type="button"
               onClick={onGoToPlot}
-              className="px-3.5 py-1.5 text-xs font-medium liquid-glass-inset text-[#111318] rounded-xl hover:bg-white/60 transition-colors whitespace-nowrap"
+              className="px-3.5 py-1.5 text-xs font-medium liquid-glass-inset text-[#141413] rounded-xl hover:bg-white/60 transition-colors whitespace-nowrap"
             >
               Open Plot
             </button>
@@ -95,7 +95,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               <button
                 type="button"
                 onClick={onGoToAnalysis}
-                className="px-3.5 py-1.5 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0956D6] transition-colors whitespace-nowrap shadow-xs"
+                className="px-3.5 py-1.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shadow-xs"
               >
                 See Results
               </button>
@@ -108,12 +108,12 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         <div className="lg:col-span-7 liquid-glass rounded-[28px] p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-8">
           <div className="space-y-4">
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-display font-bold text-[#111318] tracking-tight leading-[1.12] text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-display font-medium text-[#141413] tracking-tight leading-[1.12] text-balance">
               Find the right distance for your data.
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
               Upload a CSV or enter your points once to test 12+ distance formulas across{' '}
-              <strong className="text-[#111318] font-medium">k = 3, 5, and 7</strong>. Everything
+              <strong className="text-[#141413] font-medium">k = 3, 5, and 7</strong>. Everything
               runs locally in your browser and works offline.
             </p>
           </div>
@@ -123,7 +123,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               <button
                 type="button"
                 onClick={onGoToAddData}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#0A66FF] text-white rounded-full hover:bg-[#0956D6] transition-colors whitespace-nowrap shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#C6613F] text-white rounded-full hover:bg-[#B5552F] transition-colors whitespace-nowrap shadow-sm"
               >
                 <PlusCircle className="w-4 h-4" />
                 Add Dataset
@@ -133,7 +133,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
               <button
                 type="button"
                 onClick={onGoToGuide}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium liquid-glass-inset text-[#111318] rounded-full hover:bg-white/65 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium liquid-glass-inset text-[#141413] rounded-full hover:bg-white/65 transition-colors whitespace-nowrap"
               >
                 <BookOpen className="w-4 h-4" />
                 Distance Guide
@@ -155,7 +155,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-slate-500">3D Neighborhood Shape</span>
-              <span className="text-xs font-mono text-[#0A66FF]">{activeConcept.shapeName}</span>
+              <span className="text-xs font-mono text-[#C6613F]">{activeConcept.shapeName}</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1 p-1 liquid-glass-inset rounded-2xl">
@@ -166,8 +166,8 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
                   onClick={() => setConcept(key)}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-xl transition-all whitespace-nowrap ${
                     concept === key
-                      ? 'bg-white/85 text-[#111318] shadow-xs'
-                      : 'text-slate-600 hover:text-[#111318]'
+                      ? 'bg-white/85 text-[#141413] shadow-xs'
+                      : 'text-slate-600 hover:text-[#141413]'
                   }`}
                 >
                   {CONCEPTS[key].label}
@@ -178,7 +178,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
 
           <React.Suspense
             fallback={
-              <div className="w-full h-[255px] sm:h-[270px] rounded-2xl border border-white/70 bg-white/40 flex items-center justify-center text-xs text-slate-500">
+              <div className="w-full h-[255px] sm:h-[270px] rounded-2xl border border-line bg-paper flex items-center justify-center text-xs text-slate-500">
                 Loading 3D view...
               </div>
             }
@@ -187,7 +187,7 @@ export const HeroHomePage: React.FC<HeroHomePageProps> = ({
           </React.Suspense>
 
           <div className="space-y-2">
-            <div className="liquid-glass-inset rounded-xl px-3 py-2 font-mono text-xs text-[#111318]">
+            <div className="liquid-glass-inset rounded-xl px-3 py-2 font-mono text-xs text-[#141413]">
               {activeConcept.formula}
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">{activeConcept.takeaway}</p>

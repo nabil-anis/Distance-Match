@@ -19,8 +19,8 @@ export default defineConfig(() => {
           short_name: 'DistMatch',
           description:
             'Offline machine learning workbench to compare Euclidean, Manhattan, Minkowski, Chebyshev, Cosine, Canberra, and Mahalanobis distances across k = 3, 5, and 7.',
-          theme_color: '#0f172a',
-          background_color: '#f8fafc',
+          theme_color: '#faf9f5',
+          background_color: '#faf9f5',
           display: 'standalone',
           start_url: '/',
           scope: '/',

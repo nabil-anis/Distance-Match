@@ -234,7 +234,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#FAF9F5';
     ctx.fillRect(PADDING.left, PADDING.top, plotW, plotH);
 
     // Decision boundary heatmap
@@ -275,10 +275,10 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
     }
 
     // Gridlines & ticks
-    ctx.strokeStyle = '#E2E8F0';
+    ctx.strokeStyle = '#E8E6DC';
     ctx.lineWidth = 1;
     ctx.font = '11px ui-monospace, SFMono-Regular, monospace';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#87867F';
 
     const tickCount = 5;
     for (let i = 0; i <= tickCount; i++) {
@@ -306,11 +306,11 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
       ctx.fillText(formatAxisTick(yVal), PADDING.left - 8, gy);
     }
 
-    ctx.strokeStyle = '#CBD5E1';
+    ctx.strokeStyle = '#D6D3C8';
     ctx.strokeRect(PADDING.left, PADDING.top, plotW, plotH);
 
     // Axis titles
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#3D3D3A';
     ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
@@ -346,7 +346,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
         const deltaAngle = Math.acos(cosTheta);
         const rayLen = Math.hypot(xMax - xMin, yMax - yMin) * 1.5;
 
-        ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+        ctx.strokeStyle = 'rgba(198, 97, 63, 0.55)';
         ctx.setLineDash([5, 4]);
         ctx.lineWidth = 1.5;
         for (const sign of [-1, 1]) {
@@ -396,9 +396,9 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             ctx.lineTo(contourPts[i].px, contourPts[i].py);
           }
           ctx.closePath();
-          ctx.fillStyle = 'rgba(37, 99, 235, 0.06)';
+          ctx.fillStyle = 'rgba(198, 97, 63, 0.06)';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(37, 99, 235, 0.65)';
+          ctx.strokeStyle = 'rgba(198, 97, 63, 0.65)';
           ctx.lineWidth = 1.5;
           ctx.setLineDash([6, 4]);
           ctx.stroke();
@@ -443,7 +443,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
     if (dataset.points.length > 0) {
       ctx.beginPath();
       ctx.arc(qx, qy, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#0F172A';
+      ctx.fillStyle = '#141413';
       ctx.fill();
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = '#FFFFFF';
@@ -454,7 +454,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
       ctx.lineTo(qx + 13, qy);
       ctx.moveTo(qx, qy - 13);
       ctx.lineTo(qx, qy + 13);
-      ctx.strokeStyle = '#0F172A';
+      ctx.strokeStyle = '#141413';
       ctx.lineWidth = 1.25;
       ctx.stroke();
     }
@@ -545,7 +545,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
   return (
     <div className="liquid-glass rounded-[24px] overflow-hidden">
       {/* Frosted Toolbar */}
-      <div className="px-4 sm:px-5 py-3.5 border-b border-white/50 flex flex-wrap items-center justify-between gap-3 bg-white/25">
+      <div className="px-4 sm:px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-paper">
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center p-1 liquid-glass-inset rounded-xl">
             <button
@@ -553,8 +553,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setMode('probe')}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'probe'
-                  ? 'bg-white/85 text-[#111318] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111318]'
+                  ? 'bg-white/85 text-[#141413] shadow-xs'
+                  : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
               <Crosshair className="w-3.5 h-3.5" />
@@ -565,8 +565,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setMode('add')}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'add'
-                  ? 'bg-white/85 text-[#111318] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111318]'
+                  ? 'bg-white/85 text-[#141413] shadow-xs'
+                  : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
@@ -577,8 +577,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setMode('delete')}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'delete'
-                  ? 'bg-white/85 text-[#111318] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111318]'
+                  ? 'bg-white/85 text-[#141413] shadow-xs'
+                  : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -595,7 +595,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 onChange={(e) => setActiveAddLabel(e.target.value)}
                 list="canvas-class-labels"
                 placeholder="Class A"
-                className="w-28 sm:w-32 text-xs font-medium bg-white/85 border border-white rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                className="w-28 sm:w-32 text-xs font-medium bg-white/85 border border-line rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
               />
               <datalist id="canvas-class-labels">
                 {classLabels.map((lbl) => (
@@ -614,8 +614,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setViewMode('2d')}
               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 viewMode === '2d'
-                  ? 'bg-white/85 text-[#111318] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111318]'
+                  ? 'bg-white/85 text-[#141413] shadow-xs'
+                  : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
               2D Chart
@@ -625,8 +625,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setViewMode('3d')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 viewMode === '3d'
-                  ? 'bg-white/85 text-[#0A66FF] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111318]'
+                  ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                  : 'text-slate-600 hover:text-[#141413]'
               }`}
             >
               <Box className="w-3.5 h-3.5" />
@@ -641,8 +641,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 onClick={() => setProjectionMode('features')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                   projectionMode === 'features'
-                    ? 'bg-white/85 text-[#111318] shadow-xs'
-                    : 'text-slate-600 hover:text-[#111318]'
+                    ? 'bg-white/85 text-[#141413] shadow-xs'
+                    : 'text-slate-600 hover:text-[#141413]'
                 }`}
               >
                 Features
@@ -652,8 +652,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 onClick={() => setProjectionMode('pca')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                   projectionMode === 'pca'
-                    ? 'bg-white/85 text-[#0A66FF] shadow-xs'
-                    : 'text-slate-600 hover:text-[#111318]'
+                    ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                    : 'text-slate-600 hover:text-[#141413]'
                 }`}
               >
                 PCA ({pcaResult.totalExplainedPct}%)
@@ -667,7 +667,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 aria-label="X Axis Feature"
                 value={safeXDim}
                 onChange={(e) => setXDim(Number(e.target.value))}
-                className="bg-white/85 border border-white rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
+                className="bg-white/85 border border-line rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
               >
                 {dataset.featureNames.map((name, i) => (
                   <option key={name} value={i}>
@@ -679,7 +679,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 aria-label="Y Axis Feature"
                 value={safeYDim}
                 onChange={(e) => setYDim(Number(e.target.value))}
-                className="bg-white/85 border border-white rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
+                className="bg-white/85 border border-line rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
               >
                 {dataset.featureNames.map((name, i) => (
                   <option key={name} value={i}>
@@ -692,7 +692,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                   aria-label="Z Axis Feature"
                   value={Math.min(zDim, Math.max(0, dataset.featureNames.length - 1))}
                   onChange={(e) => setZDim(Number(e.target.value))}
-                  className="bg-white/85 border border-white rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
+                  className="bg-white/85 border border-line rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[100px] shadow-xs"
                 >
                   {dataset.featureNames.map((name, i) => (
                     <option key={name} value={i}>
@@ -710,8 +710,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               onClick={() => setShowBoundary((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
                 showBoundary
-                  ? 'bg-[#0A66FF]/12 border-[#0A66FF]/35 text-[#0A66FF]'
-                  : 'bg-white/70 border-white text-slate-600 hover:text-[#111318]'
+                  ? 'bg-[#C6613F]/12 border-[#C6613F]/35 text-[#C6613F]'
+                  : 'bg-white/70 border-line text-slate-600 hover:text-[#141413]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -724,8 +724,8 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             onClick={() => setShowContour((v) => !v)}
             className={`px-2.5 py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
               showContour
-                ? 'bg-[#0A66FF]/12 border-[#0A66FF]/35 text-[#0A66FF]'
-                : 'bg-white/70 border-white text-slate-600 hover:text-[#111318]'
+                ? 'bg-[#C6613F]/12 border-[#C6613F]/35 text-[#C6613F]'
+                : 'bg-white/70 border-line text-slate-600 hover:text-[#141413]'
             }`}
           >
             {viewMode === '3d' ? '3D Shell' : 'Shape Ring'}
@@ -735,7 +735,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             type="button"
             onClick={() => setQueryVec(featureMedians)}
             title="Center Test Point"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white bg-white/80 text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0 shadow-xs"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-line bg-white/80 text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0 shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Center
@@ -747,7 +747,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12">
         <div
           ref={containerRef}
-          className="lg:col-span-8 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-white/60"
+          className="lg:col-span-8 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-line"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-500">
             <span>
@@ -769,7 +769,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
           {viewMode === '3d' ? (
             <Suspense
               fallback={
-                <div className="w-full h-[340px] sm:h-[395px] rounded-2xl border border-white/80 bg-white/60 flex items-center justify-center text-xs text-slate-500">
+                <div className="w-full h-[340px] sm:h-[395px] rounded-2xl border border-line bg-white/60 flex items-center justify-center text-xs text-slate-500">
                   Loading 3D Space...
                 </div>
               }
@@ -824,14 +824,14 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
         </div>
 
         {/* Right: Simple Student Neighbor Readout */}
-        <div className="lg:col-span-4 p-4 sm:p-5 bg-white/25 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 p-4 sm:p-5 bg-paper flex flex-col justify-between gap-4">
           <div>
             <div className="text-xs font-medium text-slate-500 mb-1">
               Test Point Prediction
             </div>
             {queryAnalysis && predictedStyle ? (
-              <div className="space-y-1.5 pb-3 border-b border-white/60">
-                <div className={`text-lg font-display font-semibold flex items-center gap-2 ${predictedStyle.textClass}`}>
+              <div className="space-y-1.5 pb-3 border-b border-line">
+                <div className={`text-lg font-display font-medium flex items-center gap-2 ${predictedStyle.textClass}`}>
                   <span aria-hidden="true">{predictedStyle.glyph}</span>
                   <span>{queryAnalysis.predictedLabel}</span>
                 </div>
@@ -853,14 +853,14 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                 </div>
                 <div className="liquid-glass-inset rounded-xl overflow-hidden">
                   <table className="w-full text-xs">
-                    <thead className="bg-white/35 border-b border-white/60 text-slate-500">
+                    <thead className="bg-paper border-b border-line text-slate-500">
                       <tr>
                         <th className="text-left font-medium px-3 py-2">#</th>
                         <th className="text-left font-medium px-2 py-2">Group</th>
                         <th className="text-right font-medium px-3 py-2">Distance</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/40 font-mono tabular-nums">
+                    <tbody className="divide-y divide-line font-mono tabular-nums">
                       {queryAnalysis.neighbors.map((n) => {
                         const st = getClassStyle(n.point.label, classLabels);
                         return (
@@ -884,7 +884,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
           </div>
 
           {builtInDef && (
-            <div className="pt-3 border-t border-white/60 text-xs text-slate-600 leading-relaxed">
+            <div className="pt-3 border-t border-line text-xs text-slate-600 leading-relaxed">
               <span className="font-medium text-slate-800">{builtInDef.name}: </span>
               {builtInDef.studentSummary}
             </div>

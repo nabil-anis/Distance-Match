@@ -251,13 +251,13 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
     controls.minDistance = 1.9;
     controls.maxDistance = 8.0;
 
-    scene.add(new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 0.85));
+    scene.add(new THREE.HemisphereLight(0xfaf9f5, 0xd6d3c8, 0.85));
     const key = new THREE.DirectionalLight(0xffffff, 1.3);
     key.position.set(5, 7, 5);
     scene.add(key);
 
     const staticDisposables: Array<{ dispose: () => void }> = [];
-    const grid = new THREE.GridHelper(WORLD_HALF * 2.2, 10, 0xcbd5e1, 0xe2e8f0);
+    const grid = new THREE.GridHelper(WORLD_HALF * 2.2, 10, 0xd6d3c8, 0xe8e6dc);
     grid.position.y = -WORLD_HALF;
     const gridMats = Array.isArray(grid.material) ? grid.material : [grid.material];
     gridMats.forEach((m) => {
@@ -272,7 +272,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
     const cageEdges = new THREE.EdgesGeometry(cageGeo);
     cageGeo.dispose();
     const cageMat = new THREE.LineBasicMaterial({
-      color: 0xcbd5e1,
+      color: 0xd6d3c8,
       transparent: true,
       opacity: 0.65,
     });
@@ -489,7 +489,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
 
       const qMesh = new THREE.Mesh(
         new THREE.SphereGeometry(0.066, 20, 14),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.26, metalness: 0.14 })
+        new THREE.MeshStandardMaterial({ color: 0x141413, roughness: 0.26, metalness: 0.14 })
       );
       qMesh.position.copy(qPos);
       qMesh.renderOrder = 1;
@@ -497,7 +497,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
 
       const qCollar = new THREE.LineLoop(
         createCircleLoopGeometry(0.105, 32),
-        new THREE.LineBasicMaterial({ color: 0x0f172a })
+        new THREE.LineBasicMaterial({ color: 0x141413 })
       );
       qCollar.position.copy(qPos);
       dynamicGroup.add(qCollar);
@@ -531,7 +531,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
 
       if (shellRadii && activeMetric !== 'correlation' && activeMetric !== 'hamming') {
         const shellMat = new THREE.MeshStandardMaterial({
-          color: 0x0a66ff,
+          color: 0xc6613f,
           transparent: true,
           opacity: 0.11,
           roughness: 0.16,
@@ -540,7 +540,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
           depthWrite: false,
         });
         const edgeMat = new THREE.LineBasicMaterial({
-          color: 0x0a66ff,
+          color: 0xc6613f,
           transparent: true,
           opacity: 0.72,
         });
@@ -618,7 +618,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
 
   return (
     <div className="space-y-3">
-      <div className="relative w-full h-[340px] sm:h-[395px] rounded-2xl border border-white/80 bg-gradient-to-b from-white/95 to-slate-100/85 overflow-hidden shadow-inner">
+      <div className="relative w-full h-[340px] sm:h-[395px] rounded-2xl border border-line bg-gradient-to-b from-white/95 to-slate-100/85 overflow-hidden shadow-inner">
         <div
           ref={containerRef}
           className="w-full h-full cursor-grab active:cursor-grabbing"
@@ -668,7 +668,7 @@ export const ThreeDataPlot: React.FC<ThreeDataPlotProps> = ({
                     step={step}
                     value={val}
                     onChange={(e) => updateAxisQuery(dimIdx, Number(e.target.value))}
-                    className="w-full accent-[#0A66FF]"
+                    className="w-full accent-[#C6613F]"
                   />
                 </div>
               );

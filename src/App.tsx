@@ -264,24 +264,48 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen text-[#111318] flex flex-col">
-      {/* Minimal Apple Top Wordmark (no bloated nav bar) */}
-      <header className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-5 pb-1 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setIsBackstoryOpen(true)}
-          title="Read why Distance Match was created"
-          className="text-base sm:text-lg font-display font-bold tracking-tight text-[#111318] hover:opacity-70 transition-opacity whitespace-nowrap"
-        >
-          Distance Match
-        </button>
+    <div className="min-h-screen text-[#141413] flex flex-col">
+      <header className="sticky top-0 z-30 bg-[#faf9f5]/90 backdrop-blur border-b border-line">
+        <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setIsBackstoryOpen(true)}
+            title="Read why Distance Match was created"
+            className="inline-flex items-center gap-2 text-lg font-display font-medium tracking-tight text-[#141413] hover:opacity-70 transition-opacity whitespace-nowrap"
+          >
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#C6613F]" />
+            Distance Match
+          </button>
 
-        <div className="flex items-center gap-2">
-          <PWAInstallButton />
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+            {[...dockTabs, { id: 'guide' as PageId, label: 'Guide', icon: <BookOpen className="w-4 h-4" /> }].map((tab) => {
+              const isActive = activePage === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => navigateTo(tab.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#f0eee6] text-[#141413] font-medium'
+                      : 'text-slate-600 hover:text-[#141413] hover:bg-[#f5f4ee]'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <PWAInstallButton />
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-4 pb-28">
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-28 md:pb-12">
         {activePage === 'home' && (
           <HeroHomePage
             activeDataset={activeDataset}
@@ -298,7 +322,7 @@ export default function App() {
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="max-w-2xl space-y-1">
-                <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#111318] tracking-tight text-balance">
+                <h1 className="text-2xl sm:text-3xl font-display font-medium text-[#141413] tracking-tight text-balance">
                   Distance Plot
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-600">
@@ -310,7 +334,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleAutoSelectBest}
-                    className="px-4 py-2 text-xs font-medium bg-[#147A5E] text-white rounded-full hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 shadow-xs"
+                    className="px-4 py-2 text-xs font-medium bg-[#5C7A3A] text-white rounded-full hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 shadow-xs"
                   >
                     Use Best: {reasoning.winner.metricName} (k={reasoning.winner.k})
                   </button>
@@ -339,7 +363,7 @@ export default function App() {
                   isReady={isReadyForAnalysis}
                 />
 
-                {/* Compact Liquid Glass Control Strip */}
+                {/* Control strip */}
                 <div className="liquid-glass rounded-[22px] p-4 space-y-3.5">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                     <div className="md:col-span-6 space-y-1.5">
@@ -357,7 +381,7 @@ export default function App() {
                             setSelectedMetric(e.target.value as DistanceMetricId);
                             triggerTransfer();
                           }}
-                          className="flex-1 min-w-0 px-3 py-2 text-sm font-medium liquid-glass-inset rounded-xl text-[#111318] focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                          className="flex-1 min-w-0 px-3 py-2 text-sm font-medium liquid-glass-inset rounded-xl text-[#141413] focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
                         >
                           <optgroup label="Core Geometric">
                             <option value="euclidean">Euclidean (Straight-Line L₂)</option>
@@ -390,7 +414,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setIsCustomModalOpen(true)}
-                          className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium liquid-glass-inset hover:bg-white/60 text-[#111318] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium liquid-glass-inset hover:bg-white/60 text-[#141413] rounded-xl transition-colors whitespace-nowrap shrink-0"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Custom
@@ -411,8 +435,8 @@ export default function App() {
                             }}
                             className={`py-1.5 text-xs sm:text-sm font-mono font-semibold rounded-lg transition-all whitespace-nowrap ${
                               selectedK === k
-                                ? 'bg-white/85 text-[#0A66FF] shadow-xs'
-                                : 'text-slate-600 hover:text-[#111318]'
+                                ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                                : 'text-slate-600 hover:text-[#141413]'
                             }`}
                           >
                             k = {k}
@@ -427,7 +451,7 @@ export default function App() {
                         onClick={() => setShowAdvanced((v) => !v)}
                         className={`w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
                           showAdvanced
-                            ? 'bg-[#111318] text-white'
+                            ? 'bg-[#141413] text-white'
                             : 'liquid-glass-inset text-slate-700 hover:bg-white/60'
                         }`}
                       >
@@ -438,7 +462,7 @@ export default function App() {
                   </div>
 
                   {(selectedMetric === 'minkowski' || selectedMetric === 'gaussian_rbf') && (
-                    <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-white/50 text-xs text-slate-600">
+                    <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-line text-xs text-slate-600">
                       {selectedMetric === 'minkowski' && (
                         <div className="flex items-center gap-2">
                           <label htmlFor="minkowski-p" className="font-mono">
@@ -452,7 +476,7 @@ export default function App() {
                             step="0.5"
                             value={minkowskiP}
                             onChange={(e) => setMinkowskiP(Number(e.target.value))}
-                            className="w-28 accent-[#0A66FF]"
+                            className="w-28 accent-[#C6613F]"
                           />
                         </div>
                       )}
@@ -469,7 +493,7 @@ export default function App() {
                             step="0.25"
                             value={gaussianMultiplier}
                             onChange={(e) => setGaussianMultiplier(Number(e.target.value))}
-                            className="w-28 accent-[#0A66FF]"
+                            className="w-28 accent-[#C6613F]"
                           />
                         </div>
                       )}
@@ -477,7 +501,7 @@ export default function App() {
                   )}
 
                   {showAdvanced && (
-                    <div className="pt-3 border-t border-white/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="text-xs font-medium text-slate-500 mb-1.5">
                           Dataset ({activeDataset.points.length} rows)
@@ -490,7 +514,7 @@ export default function App() {
                               onClick={() => handleSelectDataset(ds.id)}
                               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${
                                 ds.id === activeDataset.id
-                                  ? 'bg-[#0A66FF] text-white'
+                                  ? 'bg-[#C6613F] text-white'
                                   : 'liquid-glass-inset text-slate-700 hover:bg-white/60'
                               }`}
                             >
@@ -518,8 +542,8 @@ export default function App() {
                               onClick={() => setScalingMode(opt.id)}
                               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                                 scalingMode === opt.id
-                                  ? 'bg-white/85 text-[#111318] shadow-xs'
-                                  : 'text-slate-600 hover:text-[#111318]'
+                                  ? 'bg-white/85 text-[#141413] shadow-xs'
+                                  : 'text-slate-600 hover:text-[#141413]'
                               }`}
                             >
                               {opt.label}
@@ -535,7 +559,7 @@ export default function App() {
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   <div className="liquid-glass rounded-2xl p-4">
                     <div className="text-xs text-slate-500">Accuracy</div>
-                    <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#0A66FF] mt-1">
+                    <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#C6613F] mt-1">
                       {activeEval ? `${activeEval.accuracy.toFixed(1)}%` : '--'}
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5 truncate">
@@ -547,7 +571,7 @@ export default function App() {
 
                   <div className="liquid-glass rounded-2xl p-4">
                     <div className="text-xs text-slate-500">Formula</div>
-                    <div className="text-sm font-mono font-semibold text-[#111318] mt-1.5 truncate">
+                    <div className="text-sm font-mono font-semibold text-[#141413] mt-1.5 truncate">
                       {selectedMetric in METRIC_DEFINITIONS
                         ? METRIC_DEFINITIONS[selectedMetric as keyof typeof METRIC_DEFINITIONS].formulaText
                         : customMetrics.find((c) => c.id === selectedMetric)?.formula ?? 'Custom'}
@@ -559,7 +583,7 @@ export default function App() {
 
                   <div className="liquid-glass rounded-2xl p-4">
                     <div className="text-xs text-slate-500">Best Match</div>
-                    <div className="text-sm sm:text-base font-display font-bold text-[#147A5E] mt-1 truncate">
+                    <div className="text-sm sm:text-base font-display font-medium text-[#5C7A3A] mt-1 truncate">
                       {reasoning ? `${reasoning.winner.metricName} (k=${reasoning.winner.k})` : 'Pending'}
                     </div>
                     <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -569,7 +593,7 @@ export default function App() {
 
                   <div className="liquid-glass rounded-2xl p-4">
                     <div className="text-xs text-slate-500">Dataset</div>
-                    <div className="text-sm sm:text-base font-display font-semibold text-[#111318] mt-1 truncate">
+                    <div className="text-sm sm:text-base font-display font-medium text-[#141413] mt-1 truncate">
                       {activeDataset.name}
                     </div>
                     <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -598,7 +622,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTo('add-data')}
-                      className="px-4 py-1.5 text-xs font-medium bg-[#111318] text-white rounded-full hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+                      className="px-4 py-1.5 text-xs font-medium bg-[#141413] text-white rounded-full hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
                     >
                       Open Data
                     </button>
@@ -616,7 +640,7 @@ export default function App() {
                 <div className="text-xs text-slate-500">
                   {activeDataset ? `${activeDataset.name} · ` : ''}k = 3, 5, 7 comparison
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#111318] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-display font-medium text-[#141413] tracking-tight">
                   Results
                 </h1>
               </div>
@@ -637,8 +661,8 @@ export default function App() {
                         onClick={() => setScalingMode(opt.id)}
                         className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                           scalingMode === opt.id
-                            ? 'bg-white/85 text-[#111318] shadow-xs'
-                            : 'text-slate-600 hover:text-[#111318]'
+                            ? 'bg-white/85 text-[#141413] shadow-xs'
+                            : 'text-slate-600 hover:text-[#141413]'
                         }`}
                       >
                         {opt.label}
@@ -648,7 +672,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setIsCustomModalOpen(true)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium liquid-glass-inset rounded-xl text-[#111318] hover:bg-white/60 whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium liquid-glass-inset rounded-xl text-[#141413] hover:bg-white/60 whitespace-nowrap"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Custom Formula
@@ -727,26 +751,24 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer above bottom dock */}
-      <footer className="relative border-t border-white/50 mt-6 pb-24">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-          <span>Distance Match</span>
-          <span>Offline ML Distance Comparison</span>
+      <footer className="border-t border-line mt-6 pb-24 md:pb-0">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+          <span>Distance Match · runs entirely in your browser, works offline</span>
+          <a
+            href="https://www.linkedin.com/in/nabil-anis/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#141413] transition-colors"
+          >
+            By nbl.
+          </a>
         </div>
-        <a
-          href="https://www.linkedin.com/in/nabil-anis/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute right-4 bottom-20 text-gray-400 hover:text-gray-600 text-xs italic transition-colors"
-        >
-          <span>By nbl.</span>
-        </a>
       </footer>
 
-      {/* Compact Apple iOS 26 Liquid Glass Floating Bottom Dock */}
+      {/* Bottom tab bar, phones and small tablets only */}
       <nav
-        aria-label="Primary Navigation"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 max-w-[94vw]"
+        aria-label="Primary navigation"
+        className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 max-w-[96vw]"
       >
         <div className="liquid-glass-dock rounded-full p-1.5 flex items-center gap-0.5">
           {dockTabs.map((tab) => {
@@ -756,10 +778,10 @@ export default function App() {
                 key={tab.id}
                 type="button"
                 onClick={() => navigateTo(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-medium rounded-full transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 text-xs font-medium rounded-full transition-all whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-white/85 text-[#111318] shadow-[0_2px_10px_rgba(17,19,24,0.08)]'
-                    : 'text-slate-600 hover:text-[#111318]'
+                    ? 'bg-white/85 text-[#141413] shadow-[0_2px_10px_rgba(17,19,24,0.08)]'
+                    : 'text-slate-600 hover:text-[#141413]'
                 }`}
               >
                 {tab.icon}
@@ -769,16 +791,16 @@ export default function App() {
           })}
         </div>
 
-        {/* Detached Apple-style Liquid Glass Guide Circle */}
+        {/* Guide */}
         <button
           type="button"
           onClick={() => navigateTo('guide')}
           title="Distance Guide"
           aria-label="Distance Guide"
-          className={`w-11 h-11 rounded-full liquid-glass-dock flex items-center justify-center transition-all shrink-0 ${
+          className={`w-10 h-10 rounded-full liquid-glass-dock flex items-center justify-center transition-all shrink-0 ${
             activePage === 'guide'
-              ? 'bg-white/90 text-[#0A66FF] ring-1 ring-[#0A66FF]/30'
-              : 'text-slate-700 hover:text-[#111318]'
+              ? 'bg-[#f0eee6] text-[#C6613F]'
+              : 'text-slate-700 hover:text-[#141413]'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -807,13 +829,13 @@ const EmptyDataPrompt: React.FC<{
   onAction: () => void;
 }> = ({ title, message, actionLabel, onAction }) => (
   <div className="liquid-glass rounded-[28px] p-8 sm:p-10 text-center space-y-4">
-    <h2 className="text-lg font-display font-semibold text-[#111318]">{title}</h2>
+    <h2 className="text-lg font-display font-medium text-[#141413]">{title}</h2>
     <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">{message}</p>
     <div>
       <button
         type="button"
         onClick={onAction}
-        className="px-5 py-2.5 text-xs font-medium bg-[#0A66FF] text-white rounded-full hover:bg-[#0956D6] transition-colors shadow-xs"
+        className="px-5 py-2.5 text-xs font-medium bg-[#C6613F] text-white rounded-full hover:bg-[#B5552F] transition-colors shadow-xs"
       >
         {actionLabel}
       </button>

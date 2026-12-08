@@ -53,7 +53,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
     <section id="metric-guide" className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="max-w-2xl space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#111318]">
+          <h1 className="text-2xl sm:text-3xl font-display font-medium text-[#141413]">
             Distances &amp; Theorems
           </h1>
           <p className="text-sm text-slate-600">
@@ -64,7 +64,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
         <button
           type="button"
           onClick={onOpenCustomBuilder}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0052D9] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0 shadow-sm"
         >
           <Plus className="w-4 h-4" />
           Custom Distance
@@ -73,15 +73,15 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
 
       {/* Quick Comparison Table at a Glance */}
       <div className="liquid-glass rounded-[24px] overflow-hidden">
-        <div className="px-5 py-3.5 bg-white/35 border-b border-white/60">
-          <h2 className="text-sm font-display font-semibold text-[#111318]">
+        <div className="px-5 py-3.5 bg-paper border-b border-line">
+          <h2 className="text-sm font-display font-medium text-[#141413]">
             Quick Comparison
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/60 text-slate-500">
+              <tr className="border-b border-line text-slate-500">
                 <th className="font-semibold px-4 py-3">Metric / Theorem</th>
                 <th className="font-semibold px-4 py-3">Formula</th>
                 <th className="font-semibold px-4 py-3">Shape</th>
@@ -90,7 +90,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                 <th className="font-semibold px-4 py-3">Best Used For</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/45">
+            <tbody className="divide-y divide-line">
               {METRIC_ORDER.map((id) => {
                 const def = METRIC_DEFINITIONS[id];
                 const isSelected = activeMetric === id;
@@ -99,10 +99,10 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     key={id}
                     onClick={() => onSelectMetric(id)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#0A66FF]/10' : 'hover:bg-white/35'
+                      isSelected ? 'bg-[#C6613F]/10' : 'hover:bg-paper'
                     }`}
                   >
-                    <td className="px-4 py-2.5 font-medium text-[#111318] whitespace-nowrap">
+                    <td className="px-4 py-2.5 font-medium text-[#141413] whitespace-nowrap">
                       {def.name}
                     </td>
                     <td className="px-4 py-2.5 font-mono text-slate-700 whitespace-nowrap">
@@ -137,8 +137,8 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
             onClick={() => setCategory(cat)}
             className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
               category === cat
-                ? 'bg-[#111318] text-white'
-                : 'liquid-glass-inset text-slate-700 hover:text-[#111318]'
+                ? 'bg-[#141413] text-white'
+                : 'liquid-glass-inset text-slate-700 hover:text-[#141413]'
             }`}
           >
             {cat}
@@ -150,7 +150,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
       {/* Custom Metrics Section */}
       {showCustom && customMetrics.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-display font-semibold text-[#111318]">
+          <h2 className="text-sm font-display font-medium text-[#141413]">
             Custom Distances
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -160,14 +160,14 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                 <article
                   key={cm.id}
                   className={`liquid-glass rounded-[24px] p-5 flex flex-col justify-between gap-4 border ${
-                    isSelected ? 'border-[#0A66FF]/60 ring-1 ring-[#0A66FF]/40' : 'border-white/70'
+                    isSelected ? 'border-[#C6613F]/60 ring-1 ring-[#C6613F]/40' : 'border-line'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-xs font-mono text-[#0A66FF]">Custom Formula</div>
-                        <h3 className="text-base font-display font-semibold text-[#111318] mt-0.5">
+                        <div className="text-xs font-mono text-[#C6613F]">Custom Formula</div>
+                        <h3 className="text-base font-display font-medium text-[#141413] mt-0.5">
                           {cm.name}
                         </h3>
                       </div>
@@ -191,7 +191,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     onClick={() => onSelectMetric(cm.id)}
                     className={`w-full px-3 py-2 text-xs font-medium rounded-xl transition-colors ${
                       isSelected
-                        ? 'bg-[#0A66FF] text-white'
+                        ? 'bg-[#C6613F] text-white'
                         : 'bg-white/60 text-slate-700 hover:bg-white/90'
                     }`}
                   >
@@ -214,7 +214,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
               <article
                 key={id}
                 className={`liquid-glass rounded-[24px] p-5 flex flex-col justify-between gap-4 border transition-colors ${
-                  isSelected ? 'border-[#0A66FF]/60 ring-1 ring-[#0A66FF]/40' : 'border-white/70'
+                  isSelected ? 'border-[#C6613F]/60 ring-1 ring-[#C6613F]/40' : 'border-line'
                 }`}
               >
                 <div className="space-y-3.5">
@@ -223,7 +223,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                       <div className="text-xs text-slate-500 font-mono">
                         {def.category} · {def.normLabel}
                       </div>
-                      <h3 className="text-base font-display font-semibold text-[#111318] mt-0.5">
+                      <h3 className="text-base font-display font-medium text-[#141413] mt-0.5">
                         {def.name}
                       </h3>
                     </div>
@@ -238,7 +238,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
 
                   <div className="space-y-2 text-xs">
                     <div>
-                      <span className="font-semibold text-[#147A5E]">Use when:</span>
+                      <span className="font-semibold text-[#5C7A3A]">Use when:</span>
                       <ul className="mt-1 space-y-1 text-slate-600 list-disc pl-4">
                         {def.whenToUse.map((item, idx) => (
                           <li key={idx}>{item}</li>
@@ -256,7 +256,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-white/50 flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
                   <span className="text-xs text-slate-500 truncate" title={def.mlUseCases}>
                     {def.mlUseCases}
                   </span>
@@ -265,7 +265,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
                     onClick={() => onSelectMetric(id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'bg-[#0A66FF] text-white'
+                        ? 'bg-[#C6613F] text-white'
                         : 'bg-white/60 text-slate-700 hover:bg-white/90'
                     }`}
                   >
@@ -280,7 +280,7 @@ export const MetricGuideSection: React.FC<MetricGuideSectionProps> = ({
 
       {category === 'Custom' && customMetrics.length === 0 && (
         <div className="liquid-glass rounded-[24px] p-8 text-center space-y-3">
-          <p className="text-sm font-medium text-[#111318]">No custom distances yet.</p>
+          <p className="text-sm font-medium text-[#141413]">No custom distances yet.</p>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
             Tap Custom Distance above to enter your own formula.
           </p>
@@ -294,8 +294,8 @@ const UnitBallDiagram: React.FC<{ metric: BuiltInMetricId; active: boolean }> = 
   metric,
   active,
 }) => {
-  const stroke = active ? '#0A66FF' : '#334155';
-  const fill = active ? 'rgba(10, 102, 255, 0.14)' : 'rgba(51, 65, 85, 0.08)';
+  const stroke = active ? '#C6613F' : '#3D3D3A';
+  const fill = active ? 'rgba(92, 122, 58, 0.14)' : 'rgba(51, 65, 85, 0.08)';
 
   return (
     <svg
@@ -303,10 +303,10 @@ const UnitBallDiagram: React.FC<{ metric: BuiltInMetricId; active: boolean }> = 
       height="56"
       viewBox="0 0 56 56"
       aria-hidden="true"
-      className="shrink-0 bg-white/55 border border-white/80 rounded-xl"
+      className="shrink-0 bg-white/55 border border-line rounded-xl"
     >
-      <line x1="28" y1="4" x2="28" y2="52" stroke="#CBD5E1" strokeWidth="1" />
-      <line x1="4" y1="28" x2="52" y2="28" stroke="#CBD5E1" strokeWidth="1" />
+      <line x1="28" y1="4" x2="28" y2="52" stroke="#D6D3C8" strokeWidth="1" />
+      <line x1="4" y1="28" x2="52" y2="28" stroke="#D6D3C8" strokeWidth="1" />
 
       {(metric === 'euclidean' || metric === 'squared_euclidean') && (
         <circle cx="28" cy="28" r="17" fill={fill} stroke={stroke} strokeWidth="1.75" />

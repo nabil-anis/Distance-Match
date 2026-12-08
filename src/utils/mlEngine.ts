@@ -757,7 +757,7 @@ export function generateMLReasoning(
 
   let scalingImpactNote = '';
   if (scalingMode === 'raw' && euclideanScaledEval.accuracy > euclideanEval.accuracy + 2) {
-    scalingImpactNote = `Tip: Turning on Z-Score scaling in Advanced Options raises Euclidean accuracy from ${euclideanEval.accuracy.toFixed(1)}% to ${euclideanScaledEval.accuracy.toFixed(1)}%.`;
+    scalingImpactNote = `Tip: Turning on Z-Score scaling in Options raises Euclidean accuracy from ${euclideanEval.accuracy.toFixed(1)}% to ${euclideanScaledEval.accuracy.toFixed(1)}%.`;
   } else if (scalingMode !== 'raw') {
     scalingImpactNote = `Feature scaling (${scalingMode === 'zscore' ? 'Z-Score' : 'Min-Max'}) is active, putting all columns on equal footing.`;
   } else {

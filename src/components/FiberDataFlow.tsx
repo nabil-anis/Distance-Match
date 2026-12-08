@@ -20,7 +20,7 @@ export const FiberDataFlow: React.FC<FiberDataFlowProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
         <div className="min-w-0 sm:max-w-[30%]">
           <div className="text-[11px] text-slate-500">Data</div>
-          <div className="text-xs font-semibold text-[#111318] truncate">{sourceLabel}</div>
+          <div className="text-xs font-semibold text-[#141413] truncate">{sourceLabel}</div>
         </div>
 
         <div className="flex-1 px-1">
@@ -31,7 +31,7 @@ export const FiberDataFlow: React.FC<FiberDataFlowProps> = ({
 
         <div className="min-w-0 sm:max-w-[30%]">
           <div className="text-[11px] text-slate-500">Metric</div>
-          <div className="text-xs font-mono font-medium text-[#111318] truncate">{engineLabel}</div>
+          <div className="text-xs font-mono font-medium text-[#141413] truncate">{engineLabel}</div>
         </div>
 
         <div className="flex-1 px-1">
@@ -47,7 +47,7 @@ export const FiberDataFlow: React.FC<FiberDataFlowProps> = ({
           <div className="text-[11px] text-slate-500">Result</div>
           <div
             className={`text-xs font-semibold truncate ${
-              isReady ? 'text-[#0A58CA]' : 'text-slate-600'
+              isReady ? 'text-[#A54D2C]' : 'text-slate-600'
             }`}
           >
             {outputLabel}

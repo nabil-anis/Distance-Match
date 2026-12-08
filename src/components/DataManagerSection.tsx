@@ -159,7 +159,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#111318]">
+          <h1 className="text-2xl sm:text-3xl font-display font-medium text-[#141413]">
             Dataset
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -178,7 +178,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white/80 border border-white rounded-xl text-slate-700 hover:bg-white transition-colors whitespace-nowrap shrink-0 shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white/80 border border-line rounded-xl text-slate-700 hover:bg-white transition-colors whitespace-nowrap shrink-0 shadow-xs"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload CSV
@@ -187,7 +187,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white/80 border border-white rounded-xl text-slate-700 hover:bg-white transition-colors whitespace-nowrap shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white/80 border border-line rounded-xl text-slate-700 hover:bg-white transition-colors whitespace-nowrap shrink-0 shadow-xs"
             >
               <Download className="w-3.5 h-3.5" />
               Export CSV
@@ -197,7 +197,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
             <button
               type="button"
               onClick={onGoToAnalysis}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0052D9] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0 shadow-sm"
             >
               See Results
               <ArrowRight className="w-3.5 h-3.5" />
@@ -212,7 +212,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
         </div>
       )}
       {successMsg && (
-        <div className="bg-[#147A5E]/10 border border-[#147A5E]/25 text-[#147A5E] text-xs px-4 py-3 rounded-xl">
+        <div className="bg-[#5C7A3A]/10 border border-[#5C7A3A]/25 text-[#5C7A3A] text-xs px-4 py-3 rounded-xl">
           {successMsg}
         </div>
       )}
@@ -237,14 +237,14 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
       {datasets.length > 0 && (
         <div className="liquid-glass rounded-[24px] p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-display font-semibold text-[#111318]">
+            <h2 className="text-sm font-display font-medium text-[#141413]">
               Saved Datasets ({datasets.length})
             </h2>
             {activeDataset && (
               <button
                 type="button"
                 onClick={onGoToPlot}
-                className="text-xs font-medium text-[#0A66FF] hover:text-[#0052D9] whitespace-nowrap"
+                className="text-xs font-medium text-[#C6613F] hover:text-[#B5552F] whitespace-nowrap"
               >
                 Open Plot
               </button>
@@ -258,8 +258,8 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                   key={ds.id}
                   className={`inline-flex items-center rounded-xl border text-xs ${
                     isSelected
-                      ? 'bg-[#0A66FF] border-[#0A66FF] text-white shadow-sm'
-                      : 'bg-white/60 border-white text-slate-700'
+                      ? 'bg-[#C6613F] border-[#C6613F] text-white shadow-sm'
+                      : 'bg-white/60 border-line text-slate-700'
                   }`}
                 >
                   <button
@@ -294,7 +294,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
             className="liquid-glass rounded-[24px] p-5 space-y-3.5"
           >
             <div>
-              <h3 className="text-sm font-display font-semibold text-[#111318]">
+              <h3 className="text-sm font-display font-medium text-[#141413]">
                 New Dataset
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -310,7 +310,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                 value={newDatasetName}
                 onChange={(e) => setNewDatasetName(e.target.value)}
                 placeholder="e.g. Sensor Readings"
-                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
               />
             </div>
             <div>
@@ -322,12 +322,12 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                 value={newFeatureList}
                 onChange={(e) => setNewFeatureList(e.target.value)}
                 placeholder="Feature 1, Feature 2, Feature 3"
-                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
               />
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#111318] text-white rounded-xl hover:bg-slate-800 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#141413] text-white rounded-xl hover:bg-slate-800 transition-colors"
             >
               <FolderPlus className="w-3.5 h-3.5" />
               Create Dataset
@@ -340,7 +340,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
               className="liquid-glass rounded-[24px] p-5 space-y-4"
             >
               <div>
-                <h3 className="text-sm font-display font-semibold text-[#111318]">
+                <h3 className="text-sm font-display font-medium text-[#141413]">
                   Add Row to "{activeDataset.name}"
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -364,7 +364,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                         setNewFeatures(copy);
                       }}
                       placeholder="0.00"
-                      className="w-full px-3 py-1.5 text-xs font-mono tabular-nums bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                      className="w-full px-3 py-1.5 text-xs font-mono tabular-nums bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
                     />
                   </div>
                 ))}
@@ -379,7 +379,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                       onChange={(e) => setNewLabel(e.target.value)}
                       list="existing-class-labels"
                       placeholder="e.g. Class A"
-                      className="flex-1 px-3 py-1.5 text-xs bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+                      className="flex-1 px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
                     />
                     <datalist id="existing-class-labels">
                       {classLabels.map((lbl) => (
@@ -388,7 +388,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                     </datalist>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0052D9] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors whitespace-nowrap shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Row
@@ -400,7 +400,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
           )}
 
           <div className="liquid-glass rounded-[24px] p-5 space-y-3">
-            <h3 className="text-sm font-display font-semibold text-[#111318]">
+            <h3 className="text-sm font-display font-medium text-[#141413]">
               Paste CSV / TSV
             </h3>
             <p className="text-xs text-slate-500">
@@ -411,19 +411,19 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
               value={csvTitle}
               onChange={(e) => setCsvTitle(e.target.value)}
               placeholder="Dataset Name"
-              className="w-full px-3 py-1.5 text-xs bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+              className="w-full px-3 py-1.5 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
             />
             <textarea
               rows={6}
               value={csvText}
               onChange={(e) => setCsvText(e.target.value)}
               placeholder={`feature_1,feature_2,label\n12.4,3.1,ClassA\n18.9,7.5,ClassB`}
-              className="w-full px-3 py-2 text-xs font-mono bg-white/70 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+              className="w-full px-3 py-2 text-xs font-mono bg-white/70 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C6613F]"
             />
             <button
               type="button"
               onClick={handleParseCSV}
-              className="w-full px-4 py-2 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0052D9] transition-colors"
+              className="w-full px-4 py-2 text-xs font-medium bg-[#C6613F] text-white rounded-xl hover:bg-[#B5552F] transition-colors"
             >
               Load CSV
             </button>
@@ -432,8 +432,8 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
 
         {/* Right Column: Active Dataset Table */}
         <div className="lg:col-span-7 liquid-glass rounded-[24px] overflow-hidden">
-          <div className="px-5 py-3.5 bg-white/35 border-b border-white/60 flex items-center justify-between gap-2">
-            <div className="text-sm font-display font-semibold text-[#111318] truncate">
+          <div className="px-5 py-3.5 bg-paper border-b border-line flex items-center justify-between gap-2">
+            <div className="text-sm font-display font-medium text-[#141413] truncate">
               {activeDataset
                 ? `${activeDataset.name} (${activeDataset.points.length} rows)`
                 : 'No Dataset Selected'}
@@ -467,7 +467,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
               <button
                 type="button"
                 onClick={onGoToPlot}
-                className="px-4 py-2 text-xs font-medium bg-[#111318] text-white rounded-xl hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 text-xs font-medium bg-[#141413] text-white rounded-xl hover:bg-slate-800 transition-colors"
               >
                 Open Plot
               </button>
@@ -475,7 +475,7 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
           ) : (
             <div className="max-h-[580px] overflow-auto">
               <table className="w-full text-xs border-collapse">
-                <thead className="sticky top-0 bg-[#eef2f7]/90 backdrop-blur-md border-b border-white/70 text-slate-600 z-10">
+                <thead className="sticky top-0 bg-[#f5f4ee]/90 backdrop-blur-md border-b border-line text-slate-600 z-10">
                   <tr>
                     <th className="text-left font-semibold px-3 py-2.5">#</th>
                     {activeDataset.featureNames.map((fn) => (
@@ -490,13 +490,13 @@ export const DataManagerSection: React.FC<DataManagerSectionProps> = ({
                     <th className="text-right font-semibold px-3 py-2.5">Remove</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/45 font-mono tabular-nums">
+                <tbody className="divide-y divide-line font-mono tabular-nums">
                   {activeDataset.points.map((pt, idx) => {
                     const pred = activeEval?.predictions[idx] ?? pt.label;
                     const isCorrect = pred === pt.label;
                     const st = getClassStyle(pt.label, classLabels);
                     return (
-                      <tr key={pt.id} className="hover:bg-white/35">
+                      <tr key={pt.id} className="hover:bg-paper">
                         <td className="px-3 py-2 text-slate-400">{idx + 1}</td>
                         {pt.features.map((val, fIdx) => (
                           <td key={fIdx} className="px-3 py-2 text-right text-slate-800">

@@ -28,7 +28,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
   const verdictBadge = () => {
     if (reasoning.euclideanVerdict === 'optimal') {
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#147A5E]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C7A3A]">
           <CheckCircle2 className="w-3.5 h-3.5" />
           Euclidean Suitable
         </span>
@@ -36,7 +36,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
     }
     if (reasoning.euclideanVerdict === 'competitive') {
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C2591B]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B07A1F]">
           <AlertTriangle className="w-3.5 h-3.5" />
           Euclidean Sub-Optimal
         </span>
@@ -75,7 +75,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
   return (
     <section id="ml-diagnostics" className="space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-display font-semibold text-[#111318]">
+        <h2 className="text-xl sm:text-2xl font-display font-medium text-[#141413]">
           Diagnostics
         </h2>
         <p className="text-sm text-slate-600 mt-1">
@@ -85,34 +85,34 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
 
       {/* Top Recommendation & Summary */}
       <div className="liquid-glass rounded-[24px] p-5 sm:p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-5 border-b border-white/60">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-5 border-b border-line">
           <div className="lg:col-span-7 space-y-1.5">
-            <div className="text-xs font-medium text-[#0A66FF]">
+            <div className="text-xs font-medium text-[#C6613F]">
               Recommended
             </div>
-            <h3 className="text-xl sm:text-2xl font-display font-bold text-[#111318]">
+            <h3 className="text-xl sm:text-2xl font-display font-medium text-[#141413]">
               {reasoning.winner.metricName} at k = {reasoning.bestK}
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {reasoning.headlineSummary}
             </p>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-white/60 pt-4 lg:pt-0 lg:pl-6">
+          <div className="lg:col-span-5 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-line pt-4 lg:pt-0 lg:pl-6">
             <div>
               <div className="text-xs text-slate-500">Top Accuracy</div>
-              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#111318] mt-0.5">
+              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#141413] mt-0.5">
                 {reasoning.winner.accuracy.toFixed(1)}%
               </div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Best k</div>
-              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#0A66FF] mt-0.5">
+              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#C6613F] mt-0.5">
                 k = {reasoning.bestK}
               </div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Macro F1</div>
-              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#111318] mt-0.5">
+              <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#141413] mt-0.5">
                 {reasoning.winner.macroF1.toFixed(1)}%
               </div>
             </div>
@@ -123,13 +123,13 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-5 font-mono tabular-nums">
           <div>
             <div className="font-sans text-xs text-slate-500">Samples / Groups</div>
-            <div className="text-sm font-semibold text-[#111318] mt-0.5">
+            <div className="text-sm font-semibold text-[#141413] mt-0.5">
               {profile.sampleCount} / {profile.classCount}
             </div>
           </div>
           <div>
             <div className="font-sans text-xs text-slate-500">Dimensions</div>
-            <div className="text-sm font-semibold text-[#111318] mt-0.5">
+            <div className="text-sm font-semibold text-[#141413] mt-0.5">
               {profile.featureCount} {profile.isHighDimensional ? '(High-Dim)' : '(Low-Dim)'}
             </div>
           </div>
@@ -137,7 +137,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
             <div className="font-sans text-xs text-slate-500">Scale Spread</div>
             <div
               className={`text-sm font-semibold mt-0.5 ${
-                profile.scaleDisparityRatio >= 4 ? 'text-[#C2591B]' : 'text-[#111318]'
+                profile.scaleDisparityRatio >= 4 ? 'text-[#B07A1F]' : 'text-[#141413]'
               }`}
             >
               {profile.scaleDisparityRatio}x
@@ -147,7 +147,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
             <div className="font-sans text-xs text-slate-500">Outliers</div>
             <div
               className={`text-sm font-semibold mt-0.5 ${
-                profile.outlierPercentage >= 8 ? 'text-[#C2591B]' : 'text-[#111318]'
+                profile.outlierPercentage >= 8 ? 'text-[#B07A1F]' : 'text-[#141413]'
               }`}
             >
               {profile.outlierPercentage}%
@@ -155,13 +155,13 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
           </div>
           <div>
             <div className="font-sans text-xs text-slate-500">Max Correlation |r|</div>
-            <div className="text-sm font-semibold text-[#111318] mt-0.5">
+            <div className="text-sm font-semibold text-[#141413] mt-0.5">
               {profile.maxPairwiseCorrelation.toFixed(2)}
             </div>
           </div>
           <div>
             <div className="font-sans text-xs text-slate-500">Validation</div>
-            <div className="text-sm font-semibold text-[#111318] mt-0.5">
+            <div className="text-sm font-semibold text-[#141413] mt-0.5">
               {profile.cvMethod}
             </div>
           </div>
@@ -170,13 +170,13 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
 
       {/* Confusion Matrix */}
       <div className="liquid-glass rounded-[24px] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/60">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-line">
           <div>
-            <h3 className="text-lg font-display font-semibold text-[#111318]">
+            <h3 className="text-lg font-display font-medium text-[#141413]">
               Confusion Matrix · {selectedEval.metricName} (k = {selectedEval.k})
             </h3>
             <p className="text-xs text-slate-600 mt-0.5">
-              Rows are true classes; columns are predictions. Blue cells are correct; red cells show mix-ups.
+              Rows are true classes; columns are predictions. Green cells are correct; red cells show mix-ups.
             </p>
           </div>
 
@@ -187,7 +187,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
               onChange={(e) =>
                 onSelectModel(e.target.value as DistanceMetricId, selectedEval.k)
               }
-              className="px-3 py-1.5 text-xs font-medium bg-white/80 border border-white rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A66FF] shadow-xs"
+              className="px-3 py-1.5 text-xs font-medium bg-white/80 border border-line rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C6613F] shadow-xs"
             >
               {uniqueMetrics.map(([id, name]) => (
                 <option key={id} value={id}>
@@ -204,8 +204,8 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                   onClick={() => onSelectModel(selectedEval.metric, k)}
                   className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     selectedEval.k === k
-                      ? 'bg-white/85 text-[#0A66FF] shadow-xs'
-                      : 'text-slate-600 hover:text-[#111318]'
+                      ? 'bg-white/85 text-[#C6613F] shadow-xs'
+                      : 'text-slate-600 hover:text-[#141413]'
                   }`}
                 >
                   k={k}
@@ -231,7 +231,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                     return (
                       <th
                         key={lbl}
-                        className={`text-center font-semibold px-2 py-1.5 rounded-lg bg-white/45 ${st.textClass}`}
+                        className={`text-center font-semibold px-2 py-1.5 rounded-lg bg-paper ${st.textClass}`}
                       >
                         <span aria-hidden="true" className="mr-1">
                           {st.glyph}
@@ -252,7 +252,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
 
                   return (
                     <tr key={rowLabel}>
-                      <td className={`font-semibold px-2 py-2 bg-white/45 rounded-lg ${rowStyle.textClass}`}>
+                      <td className={`font-semibold px-2 py-2 bg-paper rounded-lg ${rowStyle.textClass}`}>
                         <span aria-hidden="true" className="mr-1">
                           {rowStyle.glyph}
                         </span>
@@ -269,7 +269,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                             ? undefined
                             : {
                                 backgroundColor: isDiag
-                                  ? `rgba(10, 102, 255, ${intensity.toFixed(2)})`
+                                  ? `rgba(92, 122, 58, ${intensity.toFixed(2)})`
                                   : `rgba(225, 29, 72, ${intensity.toFixed(2)})`,
                               };
 
@@ -279,9 +279,9 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                             style={bgStyle}
                             className={`text-center px-3 py-2.5 rounded-xl border font-mono tabular-nums ${
                               val === 0
-                                ? 'bg-white/30 border-white/50 text-slate-400'
+                                ? 'bg-paper border-line text-slate-400'
                                 : isDiag
-                                ? 'border-[#0A66FF]/25 text-[#111318]'
+                                ? 'border-[#5C7A3A]/25 text-[#141413]'
                                 : 'border-rose-200/80 text-rose-950'
                             }`}
                           >
@@ -298,7 +298,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
           </div>
 
           <div className="lg:col-span-5 space-y-4 liquid-glass-inset rounded-2xl p-4">
-            <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-white/60">
+            <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-line">
               <span className="text-xs font-semibold text-slate-800">
                 Per-Class Accuracy
               </span>
@@ -341,12 +341,12 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
               })}
             </div>
 
-            <div className="pt-3 border-t border-white/60 space-y-1.5">
+            <div className="pt-3 border-t border-line space-y-1.5">
               <div className="text-xs font-semibold text-slate-800">
                 Mix-ups
               </div>
               {totalErrors === 0 ? (
-                <p className="text-xs text-[#147A5E] leading-relaxed">
+                <p className="text-xs text-[#5C7A3A] leading-relaxed">
                   No errors: every point matched its group with {selectedEval.metricName} (k = {selectedEval.k}).
                 </p>
               ) : (
@@ -368,12 +368,12 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
       {/* Reasoning Notes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="liquid-glass rounded-[24px] p-6 space-y-2.5">
-          <div className="text-xs font-medium text-[#0A66FF]">Winner</div>
-          <h3 className="text-base font-display font-semibold text-[#111318]">
+          <div className="text-xs font-medium text-[#C6613F]">Winner</div>
+          <h3 className="text-base font-display font-medium text-[#141413]">
             Why {reasoning.winner.metricName} wins here
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">{reasoning.whyWinnerWon}</p>
-          <p className="text-xs text-slate-500 pt-2 border-t border-white/50">
+          <p className="text-xs text-slate-500 pt-2 border-t border-line">
             {reasoning.scalingImpactNote}
           </p>
         </div>
@@ -383,18 +383,18 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
             <span className="text-xs font-medium text-slate-500">Euclidean Check</span>
             {verdictBadge()}
           </div>
-          <h3 className="text-base font-display font-semibold text-[#111318]">
+          <h3 className="text-base font-display font-medium text-[#141413]">
             How Euclidean performs on this data
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">{reasoning.euclideanAnalysis}</p>
-          <div className="text-xs font-mono tabular-nums text-slate-500 pt-2 border-t border-white/50">
+          <div className="text-xs font-mono tabular-nums text-slate-500 pt-2 border-t border-line">
             Raw Euclidean: {reasoning.euclideanEval.accuracy.toFixed(1)}% · Z-Score Euclidean: {reasoning.euclideanScaledEval.accuracy.toFixed(1)}%
           </div>
         </div>
 
         <div className="liquid-glass rounded-[24px] p-6 space-y-2.5">
           <div className="text-xs font-medium text-slate-500">L1 vs L2</div>
-          <h3 className="text-base font-display font-semibold text-[#111318]">
+          <h3 className="text-base font-display font-medium text-[#141413]">
             When to prefer Manhattan
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">{reasoning.manhattanGuidance}</p>
@@ -402,7 +402,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
 
         <div className="liquid-glass rounded-[24px] p-6 space-y-2.5">
           <div className="text-xs font-medium text-slate-500">Neighborhood Size</div>
-          <h3 className="text-base font-display font-semibold text-[#111318]">
+          <h3 className="text-base font-display font-medium text-[#141413]">
             Why k = {reasoning.bestK} works best
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">{reasoning.kSelectionAnalysis}</p>
