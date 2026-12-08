@@ -41,7 +41,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
     <section id="benchmark-matrix" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-display font-semibold text-[#111318]">
+          <h2 className="text-xl sm:text-2xl font-display font-medium text-[#141413]">
             Comparison Table
           </h2>
           <p className="text-sm text-slate-600 mt-1">
@@ -49,7 +49,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
           </p>
         </div>
         <div className="text-xs font-mono tabular-nums text-slate-700 liquid-glass-inset rounded-xl px-3.5 py-2">
-          Top Match: <strong className="text-[#147A5E]">{reasoning.winner.metricName}</strong> · k = {reasoning.winner.k} · {reasoning.winner.accuracy.toFixed(1)}%
+          Top Match: <strong className="text-[#5C7A3A]">{reasoning.winner.metricName}</strong> · k = {reasoning.winner.k} · {reasoning.winner.accuracy.toFixed(1)}%
         </div>
       </div>
 
@@ -59,7 +59,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-white/35 border-b border-white/60 text-slate-600 text-xs">
+                <tr className="bg-paper border-b border-line text-slate-600 text-xs">
                   <th className="text-left font-semibold px-4 py-3">Distance / Theorem</th>
                   <th className="text-left font-semibold px-3 py-3 hidden sm:table-cell">Shape</th>
                   {K_VALUES.map((k) => (
@@ -70,7 +70,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                   <th className="text-right font-semibold px-4 py-3 font-mono hidden md:table-cell">Mean</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/45">
+              <tbody className="divide-y divide-line">
                 {uniqueMetrics.map((metricId) => {
                   const isBuiltIn = metricId in METRIC_DEFINITIONS;
                   const def = isBuiltIn ? METRIC_DEFINITIONS[metricId as BuiltInMetricId] : null;
@@ -79,9 +79,9 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                   const meanAcc = reasoning.metricAverages[metricId] ?? 0;
 
                   return (
-                    <tr key={metricId} className="hover:bg-white/30 transition-colors">
+                    <tr key={metricId} className="hover:bg-paper transition-colors">
                       <td className="px-4 py-3">
-                        <div className="font-medium text-[#111318]">{label}</div>
+                        <div className="font-medium text-[#141413]">{label}</div>
                         <div className="text-[11px] text-slate-500 font-mono">
                           {def ? def.normLabel : custom?.formula ?? 'Custom Formula'}
                         </div>
@@ -101,19 +101,19 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                             <button
                               type="button"
                               onClick={() => onSelectModel(metricId, k)}
-                              className={`w-full px-2.5 sm:px-3 py-2 rounded-xl text-right transition-colors font-mono tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66FF] ${
+                              className={`w-full px-2.5 sm:px-3 py-2 rounded-xl text-right transition-colors font-mono tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                                 isActive
-                                  ? 'bg-[#0A66FF] text-white shadow-sm'
+                                  ? 'bg-accent text-white shadow-sm'
                                   : isWinner
-                                  ? 'bg-[#147A5E]/12 text-[#147A5E] border border-[#147A5E]/25 hover:bg-[#147A5E]/20'
-                                  : 'hover:bg-white/55 text-[#111318]'
+                                  ? 'bg-[#5C7A3A]/12 text-[#5C7A3A] border border-[#5C7A3A]/25 hover:bg-[#5C7A3A]/20'
+                                  : 'hover:bg-white/55 text-[#141413]'
                               }`}
                             >
                               <div className="text-xs sm:text-sm font-semibold flex items-center justify-end gap-1">
                                 {isWinner && (
                                   <CheckCircle2
                                     className={`w-3.5 h-3.5 shrink-0 ${
-                                      isActive ? 'text-white/90' : 'text-[#147A5E]'
+                                      isActive ? 'text-white/90' : 'text-[#5C7A3A]'
                                     }`}
                                     aria-label="Best Model"
                                   />
@@ -139,8 +139,8 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                 })}
               </tbody>
               <tfoot>
-                <tr className="bg-white/35 border-t border-white/60 text-xs font-mono tabular-nums text-slate-700">
-                  <td className="px-4 py-2.5 font-sans font-semibold text-[#111318]">
+                <tr className="bg-paper border-t border-line text-xs font-mono tabular-nums text-slate-700">
+                  <td className="px-4 py-2.5 font-sans font-semibold text-[#141413]">
                     Mean Across Distances
                   </td>
                   <td className="px-3 py-2.5 hidden sm:table-cell" />
@@ -148,7 +148,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                     <td
                       key={k}
                       className={`px-3 sm:px-4 py-2.5 text-right font-semibold ${
-                        reasoning.bestK === k ? 'text-[#0A66FF]' : 'text-slate-700'
+                        reasoning.bestK === k ? 'text-accent' : 'text-slate-700'
                       }`}
                     >
                       {reasoning.kAverages[k].toFixed(1)}%
@@ -178,7 +178,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                 return (
                   <div key={k} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                      <span className={isBestK ? 'font-semibold text-[#0A66FF]' : 'text-slate-700'}>
+                      <span className={isBestK ? 'font-semibold text-accent' : 'text-slate-700'}>
                         k = {k} {isBestK ? '· Best' : ''}
                       </span>
                       <span className="text-slate-600">
@@ -188,7 +188,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                     <div className="h-2.5 bg-slate-300/60 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-200 ${
-                          isBestK ? 'bg-[#0A66FF]' : 'bg-slate-400'
+                          isBestK ? 'bg-accent' : 'bg-slate-400'
                         }`}
                         style={{ width: `${Math.max(4, bestAtK)}%` }}
                       />
@@ -213,7 +213,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-xs border-collapse font-mono tabular-nums">
                 <thead>
-                  <tr className="text-slate-500 border-b border-white/60">
+                  <tr className="text-slate-500 border-b border-line">
                     <th className="text-left font-sans font-medium py-1.5 pr-2">Actual \ Pred</th>
                     {selectedEval.classLabels.map((lbl) => (
                       <th
@@ -225,7 +225,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/45">
+                <tbody className="divide-y divide-line">
                   {selectedEval.confusionMatrix.map((row, rIdx) => (
                     <tr key={selectedEval.classLabels[rIdx]}>
                       <td className="font-sans font-medium text-slate-700 py-2 pr-2 truncate max-w-[90px]">
@@ -238,7 +238,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
                             key={cIdx}
                             className={`text-center py-2 px-2 ${
                               isDiag
-                                ? 'bg-[#0A66FF]/12 text-[#0A66FF] font-semibold'
+                                ? 'bg-[#5C7A3A]/12 text-[#4B6630] font-semibold'
                                 : val > 0
                                 ? 'bg-rose-500/12 text-rose-700'
                                 : 'text-slate-400'
@@ -254,7 +254,7 @@ export const BenchmarkMatrix: React.FC<BenchmarkMatrixProps> = ({
               </table>
             </div>
             <p className="mt-3 text-[11px] text-slate-500">
-              Blue cells are right; red cells are mix-ups.
+              Green cells are right; red cells are mix-ups.
             </p>
           </div>
         </div>

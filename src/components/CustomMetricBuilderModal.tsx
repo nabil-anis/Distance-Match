@@ -80,9 +80,9 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
       aria-labelledby="custom-metric-title"
     >
       <div className="w-full max-w-lg liquid-glass-dock rounded-[26px] overflow-hidden my-auto">
-        <div className="px-5 py-4 border-b border-white/60 flex items-center justify-between gap-3 bg-white/30">
+        <div className="px-5 py-4 border-b border-line flex items-center justify-between gap-3 bg-paper">
           <div>
-            <h2 id="custom-metric-title" className="text-base font-display font-semibold text-[#111318]">
+            <h2 id="custom-metric-title" className="text-base font-display font-medium text-[#141413]">
               Custom Distance
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
@@ -93,7 +93,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 rounded-full text-slate-500 hover:text-[#111318] hover:bg-white/60 transition-colors"
+            className="p-1.5 rounded-full text-slate-500 hover:text-[#141413] hover:bg-white/60 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -115,7 +115,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
                     setFormula(st.formula);
                     setDescription(st.desc);
                   }}
-                  className="px-2.5 py-1 text-xs font-medium bg-white/70 hover:bg-white text-slate-700 rounded-lg border border-white transition-colors"
+                  className="px-2.5 py-1 text-xs font-medium bg-white/70 hover:bg-white text-slate-700 rounded-lg border border-line transition-colors"
                 >
                   {st.label}
                 </button>
@@ -132,7 +132,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. My Gaussian Theorem"
-              className="w-full px-3 py-2 text-sm bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+              className="w-full px-3 py-2 text-sm bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -145,7 +145,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={formula}
               onChange={(e) => setFormula(e.target.value)}
               placeholder="sum(adx^2)^0.5"
-              className="w-full px-3 py-2 text-sm font-mono bg-white/80 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+              className="w-full px-3 py-2 text-sm font-mono bg-white/80 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
 
             {/* Variable Chips */}
@@ -155,7 +155,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
                   key={tok.label}
                   type="button"
                   onClick={() => setFormula((f) => (f ? `${f} ${tok.insert}` : tok.insert))}
-                  className="px-2 py-1 text-[11px] font-mono bg-[#0A66FF]/10 text-[#0A66FF] hover:bg-[#0A66FF]/20 rounded-lg border border-[#0A66FF]/20"
+                  className="px-2 py-1 text-[11px] font-mono bg-accent/10 text-accent hover:bg-accent/20 rounded-lg border border-accent/20"
                 >
                   {tok.label}
                 </button>
@@ -165,7 +165,7 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
             {/* Live Validation */}
             <div className="mt-2.5">
               {validation.valid ? (
-                <div className="flex items-center gap-1.5 text-xs text-[#147A5E]">
+                <div className="flex items-center gap-1.5 text-xs text-[#5C7A3A]">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     Valid · Test d([1,2,3], [4,6,3]) ={' '}
@@ -190,22 +190,22 @@ export const CustomMetricBuilderModal: React.FC<CustomMetricBuilderModalProps> =
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="When does this formula work best?"
-              className="w-full px-3 py-2 text-xs bg-white/85 border border-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A66FF]"
+              className="w-full px-3 py-2 text-xs bg-white/85 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
-          <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-white/50">
+          <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-line">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#111318] rounded-xl"
+              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#141413] rounded-xl"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!validation.valid}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#0A66FF] text-white rounded-xl hover:bg-[#0052D9] disabled:opacity-40 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-accent text-white rounded-xl hover:bg-accent-hover disabled:opacity-40 transition-colors shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               Save Distance

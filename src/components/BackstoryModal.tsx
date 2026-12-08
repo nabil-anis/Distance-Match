@@ -40,7 +40,7 @@ export const BackstoryModal: React.FC<BackstoryModalProps> = ({
             <div className="text-xs font-medium text-slate-500">About Distance Match</div>
             <h2
               id="backstory-title"
-              className="text-xl sm:text-2xl font-display font-bold text-[#111318] tracking-tight"
+              className="text-xl sm:text-2xl font-display font-medium text-[#141413] tracking-tight"
             >
               Why I Built This
             </h2>
@@ -50,7 +50,7 @@ export const BackstoryModal: React.FC<BackstoryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-2 rounded-full liquid-glass-inset text-slate-600 hover:text-[#111318] transition-colors"
+            className="p-2 rounded-full liquid-glass-inset text-slate-600 hover:text-[#141413] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -82,7 +82,7 @@ export const BackstoryModal: React.FC<BackstoryModalProps> = ({
               onClose();
               onGetStarted();
             }}
-            className="px-4 py-2 text-xs font-medium text-white bg-[#0A66FF] hover:bg-[#0956D6] rounded-full transition-colors shadow-xs"
+            className="px-4 py-2 text-xs font-medium text-white bg-accent hover:bg-accent-hover rounded-full transition-colors shadow-xs"
           >
             Add Dataset
           </button>

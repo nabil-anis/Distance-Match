@@ -15,7 +15,7 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={install}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#111318] text-white rounded-full hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 shadow-xs"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#141413] text-white rounded-full hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 shadow-xs"
       >
         <Download className="w-3.5 h-3.5" />
         Install
@@ -38,7 +38,7 @@ export const PWAInstallButton: React.FC = () => {
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-md p-4">
             <div className="w-full max-w-sm rounded-[26px] liquid-glass-dock p-6">
-              <h3 className="text-base font-display font-semibold text-[#111318]">
+              <h3 className="text-base font-display font-medium text-[#141413]">
                 Install Distance Match
               </h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -49,7 +49,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 w-full rounded-xl bg-[#111318] py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors"
+                className="mt-4 w-full rounded-xl bg-[#141413] py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors"
               >
                 Close
               </button>
